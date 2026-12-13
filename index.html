@@ -159,6 +159,26 @@ textarea{resize:vertical}input.rtl{direction:rtl}input:focus,textarea:focus{outl
 #toast.on{opacity:1;transform:none}
 @media(max-width:420px){.th{width:84px}.brand b{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.tag:before,.sk{animation:none}header:before{display:none}}
+.rtl{direction:rtl}
+.ltop{position:absolute;top:calc(14px + env(safe-area-inset-top,0));inset-inline:16px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.tbtn{display:inline-flex;align-items:center;gap:7px;min-width:40px;height:40px;padding:0 12px;border-radius:30px;border:1px solid #ffffff2e;background:#ffffff12;backdrop-filter:blur(8px);color:#fff;font:500 11px 'Readex Pro',Tahoma,sans-serif;cursor:pointer;justify-content:center;transition:border-color .25s,background .25s,transform .25s}
+.tbtn:hover{border-color:var(--red);background:#e1060030;transform:translateY(-2px)}.tbtn .ic{font-size:18px}
+.tbtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#adminPage{z-index:61}
+.shield{width:64px;height:64px;margin:0 auto 10px;display:grid;place-items:center;font-size:30px;background:linear-gradient(135deg,var(--red2),var(--dred));clip-path:var(--slant);box-shadow:0 0 40px #e106006a}
+.devbox{text-align:center}.devbox p{font-size:13px;color:#cfcfd6;line-height:1.9;margin:8px 0 4px}.devbox .row{justify-content:center}
+.devico{width:60px;height:60px;margin:0 auto 10px;display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,var(--red2),var(--dred));clip-path:var(--slant)}
+#glass{position:fixed;inset:0;z-index:95;pointer-events:none;transform:translateY(-105%);background:linear-gradient(160deg,#ffffff30,#ffffff0d 45%,#e1060030),#0c0c0fb0;backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);border-bottom:2px solid #ffffff66;box-shadow:0 40px 90px #000c,inset 0 -2px 30px #ffffff22}
+#glass:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,#ffffff2e 48%,transparent 56%)}
+#glass.go{animation:glassDown 1.3s cubic-bezier(.6,.05,.3,1) both}
+@keyframes glassDown{0%{transform:translateY(-105%)}42%{transform:translateY(0)}58%{transform:translateY(0)}100%{transform:translateY(105%)}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lp{height:64px;border-radius:12px;border:1px dashed #e1060088;background:#050505;display:grid;place-items:center;overflow:hidden;margin-top:10px;font-size:11px;color:var(--muted);text-align:center}.lp img{width:100%;height:100%;object-fit:contain;padding:4px}
+.mcard.gone{animation:itemOut .35s ease-in both}
+.gctl{position:absolute;top:2px;inset-inline-end:4px;display:flex;z-index:2}
+.mcard.game .sc .tag{margin-bottom:6px;font-size:9px;padding:2px 10px}
+.gs.upcoming{background:#3a3a42}.gs.finished{background:#26262b}.gs:not(.live):before{display:none}
+.gb{color:var(--red2)}
 </style>
 </head>
 <body>
@@ -174,6 +194,15 @@ textarea{resize:vertical}input.rtl{direction:rtl}input:focus,textarea:focus{outl
 <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="i-door" viewBox="0 0 24 24"><path d="M6 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17M3 21h18"/><circle cx="13" cy="12" r=".9" fill="currentColor"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor" stroke="none"/></symbol>
 </defs></svg>
 
@@ -190,11 +219,23 @@ textarea{resize:vertical}input.rtl{direction:rtl}input:focus,textarea:focus{outl
 <div id="scrim"></div>
 <aside id="drawer" aria-label="القائمة الرئيسية"></aside>
 
-<div id="login" class="login" hidden><div class="lcard"><img src="icon-192.png" alt="SPOT"><h1>سبوت SPOT</h1><p>سجّل دخولك واحفظ مبارياتك ومفضلات عائلتك</p><div class="tabs"><button class="chip active" id="ltab-in" type="button">دخول</button><button class="chip" id="ltab-up" type="button">حساب جديد</button></div><form id="lform"><div id="lname-w" hidden><label for="lname">الاسم</label><input id="lname" class="rtl" autocomplete="name"></div><label for="lemail">البريد الإلكتروني</label><input id="lemail" type="email" required autocomplete="email"><label for="lpass">كلمة المرور</label><input id="lpass" type="password" required minlength="6" autocomplete="current-password"><div id="lerr" class="lerr" role="alert"></div><button class="btn" id="lgo">دخول</button><button class="link" id="lforgot" type="button">نسيت كلمة المرور؟</button></form></div></div>
+<div id="login" class="login" hidden><div class="ltop"><button id="lcontact" class="tbtn" aria-label="تواصل معنا" title="أبلغ عن خطأ أو اقتراح"><svg class="ic"><use href="#i-user"/></svg></button><button id="ldev" class="tbtn" aria-label="المشاركة مع مطوّري التطبيقات"><svg class="ic"><use href="#i-door"/></svg><span>المشاركة مع مطوّري التطبيقات</span></button></div><div class="lcard"><img src="icon-192.png" alt="SPOT"><h1>سبوت SPOT</h1><p>سجّل دخولك واحفظ مبارياتك ومفضلات عائلتك</p><div class="tabs"><button class="chip active" id="ltab-in" type="button">دخول</button><button class="chip" id="ltab-up" type="button">حساب جديد</button></div><form id="lform"><div id="lname-w" hidden><label for="lname">الاسم</label><input id="lname" class="rtl" autocomplete="name"></div><label for="lemail">البريد الإلكتروني</label><input id="lemail" type="email" required autocomplete="email"><label for="lpass">كلمة المرور</label><input id="lpass" type="password" required minlength="6" autocomplete="current-password"><div id="lerr" class="lerr" role="alert"></div><button class="btn" id="lgo">دخول</button><button class="link" id="lforgot" type="button">نسيت كلمة المرور؟</button></form></div></div>
 
+<div id="adminPage" class="login" hidden><div class="ltop"><button class="tbtn" id="aBack" aria-label="رجوع"><svg class="ic"><use href="#i-chev"/></svg></button><span></span></div><div class="lcard"><div class="shield"><svg class="ic"><use href="#i-shield"/></svg></div><h1>بوابة المطوّرين</h1><p>أدخل بيانات الدخول للمتابعة</p><form id="aform" autocomplete="off"><label for="aemail">البريد الإلكتروني</label><input id="aemail" type="email" required autocomplete="username"><label for="apass">كلمة المرور</label><input id="apass" type="password" required autocomplete="current-password"><label for="apin">الرقم التعريفي السري</label><input id="apin" type="password" inputmode="numeric" required autocomplete="off"><div id="aerr" class="lerr" role="alert"></div><button class="btn" id="ago">دخول</button></form></div></div>
+<div id="glass" hidden></div>
+<dialog id="devDlg"><div class="devbox"><div class="devico"><svg class="ic"><use href="#i-door"/></svg></div><b class="ttl">المشاركة مع مطوّري التطبيقات</b><p>انضم إلى برنامج الشركاء وشارك تطبيقاتك مع فريق سبوت. اضغط «متابعة» للانتقال إلى بوابة الدخول.</p><div class="row"><button type="button" class="btn" id="devGo">متابعة</button><button type="button" class="btn ghost" value="cancel">إلغاء</button></div></div></dialog>
+<dialog id="contactDlg"><form method="dialog" id="contactForm"><b class="ttl">تواصل معنا</b><p class="muted" style="font-size:12px;margin-top:6px">أرسل لنا خطأً واجهته أو اقتراحاً أو أي ملاحظة.</p><div class="tabs2" id="cTypes"><button type="button" class="chip active" data-t="bug">خطأ</button><button type="button" class="chip" data-t="idea">اقتراح</button><button type="button" class="chip" data-t="other">أخرى</button></div><label for="cMsg">رسالتك</label><textarea id="cMsg" class="rtl" rows="5" maxlength="1000" required></textarea><label for="cMail">بريدك للرد (اختياري)</label><input id="cMail" type="email"><div class="row"><button class="btn" value="ok">إرسال</button><button class="btn ghost" value="cancel" formnovalidate>إلغاء</button></div></form></dialog>
+<dialog id="gameDlg"><form method="dialog" id="gameForm"><b class="ttl" id="gTitle">إضافة مباراة</b>
+<div class="two"><div><label for="g-home">الفريق الأول</label><input id="g-home" class="rtl" required></div><div><label for="g-away">الفريق الثاني</label><input id="g-away" class="rtl" required></div></div>
+<div class="two"><div><label for="g-hl">رابط شعار الأول</label><input id="g-hl" type="url" placeholder="https://…/logo.png"></div><div><label for="g-al">رابط شعار الثاني</label><input id="g-al" type="url" placeholder="https://…/logo.png"></div></div>
+<div class="two"><div class="lp" id="pv-h"><span>معاينة</span></div><div class="lp" id="pv-a"><span>معاينة</span></div></div>
+<div class="two"><div><label for="g-hs">نتيجة الأول</label><input id="g-hs" type="number" min="0" inputmode="numeric"></div><div><label for="g-as">نتيجة الثاني</label><input id="g-as" type="number" min="0" inputmode="numeric"></div></div>
+<label>الحالة</label><div class="tabs2" id="g-status"><button type="button" class="chip active" data-s="upcoming">قادمة</button><button type="button" class="chip" data-s="live">مباشرة</button><button type="button" class="chip" data-s="finished">انتهت</button></div>
+<label for="g-time">الموعد</label><input id="g-time" type="datetime-local"><label for="g-league">البطولة</label><input id="g-league" class="rtl"><label for="g-note">ملاحظة</label><input id="g-note" class="rtl">
+<div class="row"><button class="btn" value="ok">حفظ</button><button class="btn ghost" value="cancel" formnovalidate>إلغاء</button></div></form></dialog>
 <dialog id="matchDlg"><form method="dialog" id="matchForm">
-  <b class="ttl">إضافة بث</b>
-  <div class="tabs2"><button type="button" class="chip active" id="tab-one">رابط واحد</button><button type="button" class="chip" id="tab-bulk">إضافة جماعية</button></div>
+  <b class="ttl" id="mTitle">إضافة بث</b><p class="muted" style="font-size:11px;margin-top:4px">سيظهر البث لجميع مستخدمي سبوت.</p>
+  <div class="tabs2" id="tabs2"><button type="button" class="chip active" id="tab-one">رابط واحد</button><button type="button" class="chip" id="tab-bulk">إضافة جماعية</button></div>
   <div id="pane-one">
     <label for="f-title">اسم المباراة</label><input id="f-title" class="rtl" required placeholder="الهلال × النصر">
     <label for="f-league">البطولة</label><input id="f-league" class="rtl" placeholder="دوري روشن">
@@ -208,6 +249,9 @@ textarea{resize:vertical}input.rtl{direction:rtl}input:focus,textarea:focus{outl
     <label for="m3uUrl">أو رابط قائمة M3U</label>
     <div class="row" style="margin-top:0"><input id="m3uUrl" placeholder="https://…/list.m3u"><button type="button" class="btn ghost" id="m3uGo">جلب</button></div>
   </div>
+  <div id="adminOpts" hidden>
+    <div id="expBox"><label>حذف تلقائي بعد</label><div class="chips" id="expChips"><button type="button" class="chip active" data-m="0">بدون</button><button type="button" class="chip" data-m="3600000">ساعة</button><button type="button" class="chip" data-m="10800000">3 ساعات</button><button type="button" class="chip" data-m="86400000">يوم</button><button type="button" class="chip" data-m="604800000">أسبوع</button></div><label for="expAt">أو حدّد وقتاً للحذف</label><input id="expAt" type="datetime-local"></div>
+  </div>
   <div class="row"><button class="btn" value="ok">حفظ</button><button class="btn ghost" value="cancel" formnovalidate>إلغاء</button></div>
 </form></dialog>
 <dialog id="familyDlg"><form method="dialog" id="familyForm"><b class="ttl">إدارة العائلة</b><div id="familyBody"></div><div class="row"><button class="btn ghost" value="cancel">إغلاق</button></div></form></dialog>
@@ -220,11 +264,12 @@ let toastT;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
 const ic=(n,c)=>'<svg class="ic '+(c||'')+'" aria-hidden="true"><use href="#i-'+n+'"/></svg>';
 const EMPTY='<div class="empty"><img src="icon-512.png" alt="SPOT"><span>اختر بثاً من القائمة لبدء المشاهدة</span></div>';
-const NAV=[['home','الرئيسية','home'],['streams','جميع البثوث','tv'],['fixtures','المباريات','calendar'],['results','النتائج','trophy'],['favorites','المفضلة','star'],['tracked','المتابعة','eye'],['help','كيف أضيف بثاً؟','help']];
+const NAV=[['home','الرئيسية','home'],['streams','جميع البثوث','tv'],['fixtures','المباريات','calendar'],['results','النتائج','trophy'],['games','جميع المباريات','grid'],['favorites','المفضلة','star'],['tracked','المتابعة','eye'],['help','كيف أضيف بثاً؟','help']];
 const LEAGUES=[[4668,'الدوري السعودي'],[4328,'الدوري الإنجليزي'],[4335,'الدوري الإسباني'],[4332,'الدوري الإيطالي'],[4331,'الدوري الألماني'],[4334,'الدوري الفرنسي'],[4480,'دوري أبطال أوروبا']];
 const API='https://www.thesportsdb.com/api/v1/json/123/';
 let auth,db,user=null,items=[],publicItems=[],cloud=[],prefs={favorites:[],tracked:[]},family=null,familyPrefs={},view='home',builtView=null,current=null,hls=null,unsub=null,q='',lg='all',evLg=4668;
 const seen=new Set(),evCache={};
+let isAdmin=false,globalStreams=[],games=[],inbox=[],unsubs=[],adminChecking=false,editId=null,editGame=null,scope='global',expMs=0;
 const FB=!!(window.firebase&&window.SPOT_FIREBASE&&!/^PASTE/.test(window.SPOT_FIREBASE.apiKey||'PASTE'));
 const initials=()=>(user?.displayName||user?.email||'؟').trim().slice(0,1).toUpperCase();
 const ytId=u=>{const m=String(u).match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);return m?m[1]:''};
@@ -237,8 +282,8 @@ const safe=async f=>{try{await f()}catch(e){console.error(e);toast('تعذّر �
 /* ---------- drawer ---------- */
 function buildDrawer(){const d=$('#drawer');d.innerHTML='<div class="dr-head"><img src="icon-192.png" alt=""><div><b>سبوت</b><em>SPOT</em><small id="drUser">زائر</small></div></div><div class="dr-label">الأقسام</div><nav class="dr-nav" id="drNav"></nav><div class="dr-label">الحساب</div><nav class="dr-nav" id="drAcc"></nav><div class="dr-foot">SPOT · مشغّل المباريات المباشرة</div>';let i=0;
 NAV.forEach(([k,t,ico])=>{const b=document.createElement('button');b.className='dr-item';b.dataset.v=k;b.style.setProperty('--i',i++);b.innerHTML='<span class="ico">'+ic(ico)+'</span><span class="lbl">'+t+'</span><span class="cnt" id="cnt-'+k+'"></span>';b.onclick=()=>setView(k);$('#drNav').appendChild(b)});
-[['family','العائلة','users',()=>{closeDrawer();setTimeout(()=>{$('#familyDlg').showModal();familyUI()},350)}],['logout','تسجيل الخروج','logout',leaveApp]].forEach(([k,t,ico,fn])=>{const b=document.createElement('button');b.className='dr-item';b.id='dr-'+k;b.style.setProperty('--i',i++);b.hidden=true;b.innerHTML='<span class="ico">'+ic(ico)+'</span><span class="lbl">'+t+'</span>';b.onclick=fn;$('#drAcc').appendChild(b)})}
-function updateDrawer(){const fav=sharedSet('favorites'),tr=sharedSet('tracked');$$('.dr-item[data-v]').forEach(b=>b.classList.toggle('active',b.dataset.v===view));const set=(k,n)=>{const e=$('#cnt-'+k);if(e)e.textContent=n?n:''};set('streams',items.length);set('favorites',fav.size);set('tracked',tr.size);$('#drUser').textContent=user?(user.displayName||user.email):'زائر';$('#dr-family').hidden=!user;$('#dr-logout').hidden=!user}
+[['family','العائلة','users',()=>{closeDrawer();setTimeout(()=>{$('#familyDlg').showModal();familyUI()},350)}],['contact','أبلغ عن خطأ أو اقتراح','send',()=>{closeDrawer();setTimeout(openContact,350)}],['inbox','الرسائل','mail',()=>setView('inbox')],['logout','تسجيل الخروج','logout',leaveApp]].forEach(([k,t,ico,fn])=>{const b=document.createElement('button');b.className='dr-item';b.id='dr-'+k;b.style.setProperty('--i',i++);b.hidden=true;b.innerHTML='<span class="ico">'+ic(ico)+'</span><span class="lbl">'+t+'</span>'+(k==='inbox'?'<span class="cnt" id="cnt-inbox"></span>':'');if(k==='inbox')b.dataset.v='inbox';b.onclick=fn;$('#drAcc').appendChild(b)})}
+function updateDrawer(){const fav=sharedSet('favorites'),tr=sharedSet('tracked');$$('.dr-item[data-v]').forEach(b=>b.classList.toggle('active',b.dataset.v===view));const set=(k,n)=>{const e=$('#cnt-'+k);if(e)e.textContent=n?n:''};set('streams',items.length);set('favorites',fav.size);set('tracked',tr.size);$('#drUser').textContent=(user?(user.displayName||user.email):'زائر')+(isAdmin?' · مدير':'');$('#dr-family').hidden=!user;$('#dr-logout').hidden=!user;$('#dr-contact').hidden=false;$('#dr-inbox').hidden=!isAdmin;set('inbox',inbox.length)}
 function openDrawer(){$('#drawer').classList.add('on');$('#scrim').classList.add('on');$('#menuBtn').classList.add('open');$('#menuBtn').setAttribute('aria-expanded','true')}
 function closeDrawer(){$('#drawer').classList.remove('on');$('#scrim').classList.remove('on');$('#menuBtn').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded','false')}
 $('#menuBtn').onclick=()=>$('#drawer').classList.contains('on')?closeDrawer():openDrawer();
@@ -252,7 +297,7 @@ window.setView=setView;
 function togglePlayer(){$('#player').classList.toggle('min',!current&&!['home','streams','favorites','tracked'].includes(view))}
 function render(){updateDrawer();if(builtView!==view){buildView();builtView=view}else fillView()}
 const helpHtml=()=>'<h2>كيف أضيف بثاً؟</h2><div class="guide">'+[
-['فتح بث واحد','اضغط «＋ إضافة بث»، اكتب اسم المباراة والبطولة، والصق رابط البث. ستظهر معاينة صغيرة للبث تلقائياً، وتُحفظ كصورة مصغّرة بجانب المباراة.'],
+['فتح بث واحد','اضغط «＋ إضافة بث»، اكتب اسم المباراة والبطولة، والصق رابط البث. أي بث تضيفه يظهر فوراً لجميع المستخدمين، ويمكنك تعديله أو حذفه أنت فقط. ستظهر معاينة صغيرة للبث تلقائياً، وتُحفظ كصورة مصغّرة بجانب المباراة.'],
 ['الروابط المدعومة','<code>.m3u8</code> (HLS) و<code>.mp4</code> ورابط يوتيوب (بث مباشر أو فيديو) أو رابط تضمين رسمي. أي رابط آخر يُفتح كإطار تضمين.'],
 ['من أين أجيب الرابط؟','من قنوات رسمية على يوتيوب (افتح البث ← مشاركة ← نسخ الرابط)، أو من بثك الخاص عبر OBS مع Cloudflare Stream أو Mux أو Bunny فيعطيك رابط <code>.m3u8</code>، أو من مزوّد مرخّص يعطيك رابطاً أو قائمة M3U.'],
 ['الإضافة الجماعية','من «إضافة بث» اختر تبويب «إضافة جماعية»، ثم الصق سطراً لكل بث: <code>الاسم | الرابط | البطولة</code> أو الصق الرابط فقط. أو ارفع ملف M3U أو ضع رابط قائمة M3U من مزوّدك ثم «جلب».'],
@@ -262,16 +307,16 @@ const helpHtml=()=>'<h2>كيف أضيف بثاً؟</h2><div class="guide">'+[
 function buildView(){seen.clear();const add='<div class="addbar"><button class="btn big" onclick="openAdd()">'+ic('plus')+' إضافة بث</button></div>';let h='';
 if(view==='home')h=add+'<h2>آخر البثوث</h2><div class="list" id="list"></div><h2>مباريات قادمة</h2><div class="list" id="evlist"></div>';
 else if(view==='streams')h=add+'<h2>جميع البثوث <span class="cntb" id="sc"></span></h2><input id="q" class="rtl search" placeholder="ابحث عن مباراة أو بطولة…" value="'+esc(q)+'"><div class="chips" id="chips"></div><div class="list" id="list"></div>';
-else if(view==='fixtures'||view==='results')h='<h2>'+(view==='fixtures'?'المباريات القادمة':'نتائج المباريات')+'</h2><div class="chips" id="lgChips"></div><div class="list" id="evlist"></div><p class="note">المصدر: TheSportsDB (مجاني). قد يتأخر تحديث بعض النتائج، ويظهر آخر 15 حدثاً لكل دوري. اضغط على أي مباراة لعرض التفاصيل.</p>';
+else if(view==='fixtures'||view==='results')h='<h2>'+(view==='fixtures'?'المباريات القادمة':'نتائج المباريات')+'</h2><div class="list" id="glist"></div><div class="chips" id="lgChips"></div><div class="list" id="evlist"></div><p class="note">المصدر: TheSportsDB (مجاني). قد يتأخر تحديث بعض النتائج، ويظهر آخر 15 حدثاً لكل دوري. اضغط على أي مباراة لعرض التفاصيل.</p>';
 else if(view==='favorites')h='<h2>المباريات المفضلة</h2><div class="list" id="list"></div>';
 else if(view==='tracked')h='<h2>ما تتابعه</h2><div class="list" id="list"></div>';
-else h=helpHtml();
+else if(view==='games')h=(isAdmin?'<div class="addbar"><button class="btn big" onclick="openGame()">'+ic('plus')+' إضافة مباراة</button></div>':'')+'<h2>جميع المباريات <span class="cntb" id="gc"></span></h2><input id="gq" class="rtl search" placeholder="ابحث باسم الفريق أو البطولة…" value="'+esc(gq)+'"><div class="chips" id="gchips"></div><div class="list" id="gamesList"></div>';else if(view==='inbox')h='<h2>الرسائل <span class="cntb" id="ic"></span></h2><div class="list" id="ibox"></div>';else h=helpHtml();
 main.innerHTML='<section class="page">'+h+'</section>';
-const qi=$('#q');if(qi)qi.oninput=e=>{q=e.target.value;fillView()};
+const gqi=$('#gq');if(gqi)gqi.oninput=e=>{gq=e.target.value;fillExtra()};const qi=$('#q');if(qi)qi.oninput=e=>{q=e.target.value;fillView()};
 if(view==='fixtures'||view==='results'){const c=$('#lgChips');LEAGUES.forEach(([id,n])=>{const b=document.createElement('button');b.className='chip'+(id===evLg?' active':'');b.textContent=n;b.onclick=()=>{evLg=id;$$('#lgChips .chip').forEach(x=>x.classList.toggle('active',x===b));showEvents(view==='fixtures'?'next':'past',evLg,$('#evlist'))};c.appendChild(b)});showEvents(view==='fixtures'?'next':'past',evLg,$('#evlist'))}
 if(view==='home')showEvents('next',4668,$('#evlist'),4);
 fillView()}
-function fillView(){const l=$('#list');if(!l)return;const fav=sharedSet('favorites'),tr=sharedSet('tracked');let arr=items,msg='';
+function fillView(){fillExtra();const l=$('#list');if(!l)return;const fav=sharedSet('favorites'),tr=sharedSet('tracked');let arr=items,msg='';
 if(view==='home')arr=items.slice(0,4);
 else if(view==='streams'){const ls=[...new Set(items.map(x=>x.league).filter(Boolean))];if(lg!=='all'&&!ls.includes(lg))lg='all';const ch=$('#chips');ch.innerHTML='';ch.style.display=ls.length>1?'flex':'none';['all',...ls].forEach(x=>{const b=document.createElement('button');b.className='chip'+(lg===x?' active':'');b.textContent=x==='all'?'الكل':x;b.onclick=()=>{lg=x;fillView()};ch.appendChild(b)});const k=q.trim().toLowerCase();arr=items.filter(x=>(lg==='all'||x.league===lg)&&(!k||(x.title+' '+(x.league||'')).toLowerCase().includes(k)));$('#sc').textContent='('+arr.length+')'}
 else if(view==='favorites'){arr=items.filter(x=>fav.has(x.id));msg='لا توجد بثوث في المفضلة بعد'}
@@ -279,14 +324,14 @@ else if(view==='tracked'){arr=items.filter(x=>tr.has(x.id));msg='لا توجد �
 renderStreams(l,arr,fav,tr,msg)}
 function renderStreams(l,arr,fav,tr,msg){l.innerHTML='';if(!arr.length){l.innerHTML='<div class="emptylist">'+(msg||(items.length?'لا توجد نتائج مطابقة':'لا توجد بثوث بعد'))+'<br>'+((view==='favorites'||view==='tracked')?'<button class="btn" onclick="setView(\'streams\')">استعرض البثوث</button>':'<button class="btn" onclick="openAdd()">'+ic('plus')+' إضافة بث</button><button class="link" onclick="setView(\'help\')">كيف أضيف بثاً؟</button>')+'</div>';return}
 arr.forEach((it,i)=>{const b=document.createElement('article');b.className='item'+(current===it.id?' current':'')+(seen.has(it.id)?'':' in');b.style.animationDelay=i*70+'ms';b.tabIndex=0;b.setAttribute('role','button');const t=thumbOf(it);
-b.innerHTML='<div class="th">'+ic('play','fill')+(t?'<img loading="lazy" src="'+esc(t)+'" alt="" onerror="this.remove()">':'')+'<span class="tag">مباشر</span></div><div class="t"><b>'+esc(it.title)+'</b><span>'+esc(it.league||'بدون بطولة')+'</span></div><button class="mini'+(fav.has(it.id)?' on':'')+'" title="مفضلة">'+ic('star')+'</button><button class="mini'+(tr.has(it.id)?' on':'')+'" title="متابعة">'+ic('eye')+'</button><button class="mini del" title="حذف">'+ic('close')+'</button>';
-b.onclick=()=>play(it.id);b.onkeydown=e=>{if(e.target===b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();play(it.id)}};const bs=b.querySelectorAll('.mini');bs[0].onclick=e=>{e.stopPropagation();togglePref('favorites',it.id)};bs[1].onclick=e=>{e.stopPropagation();togglePref('tracked',it.id)};bs[2].onclick=e=>{e.stopPropagation();deleteItem(it,b)};if(it.fixed)bs[2].remove();l.appendChild(b);seen.add(it.id)})}
+b.innerHTML='<div class="th">'+ic('play','fill')+(t?'<img loading="lazy" src="'+esc(t)+'" alt="" onerror="this.remove()">':'')+'<span class="tag">مباشر</span></div><div class="t"><b>'+esc(it.title)+'</b><span>'+esc(it.league||'بدون بطولة')+(isAdmin&&it.global?' · <b class="gb">'+expLabel(it)+'</b>':'')+'</span></div><button class="mini'+(fav.has(it.id)?' on':'')+'" title="مفضلة">'+ic('star')+'</button><button class="mini'+(tr.has(it.id)?' on':'')+'" title="متابعة">'+ic('eye')+'</button><button class="mini del" title="حذف">'+ic('close')+'</button>';
+b.onclick=()=>play(it.id);b.onkeydown=e=>{if(e.target===b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();play(it.id)}};const bs=b.querySelectorAll('.mini');bs[0].onclick=e=>{e.stopPropagation();togglePref('favorites',it.id)};bs[1].onclick=e=>{e.stopPropagation();togglePref('tracked',it.id)};bs[2].onclick=e=>{e.stopPropagation();deleteItem(it,b)};const mine=it.global&&(isAdmin||(user&&it.createdBy===user.uid));if(it.fixed||(it.global&&!mine))bs[2].remove();else if(it.global){const eb=document.createElement('button');eb.className='mini';eb.title='تعديل';eb.innerHTML=ic('edit');eb.onclick=e=>{e.stopPropagation();openEdit(it)};b.insertBefore(eb,bs[2])}l.appendChild(b);seen.add(it.id)})}
 
 /* ---------- player ---------- */
 function stopPlayer(){if(hls){hls.destroy();hls=null}$('#stage').innerHTML=EMPTY;$('#now').innerHTML='<span class="muted">اختر بثاً من القائمة لبدء المشاهدة</span>'}
-function play(id){const it=items.find(x=>x.id===id);if(!it)return;current=id;togglePlayer();if(hls){hls.destroy();hls=null}const st=$('#stage');st.innerHTML='';
+function play(id){const it=items.find(x=>x.id===id);if(!it)return;if(!/^https?:\/\//i.test(it.url)){toast('رابط غير صالح');return}current=id;togglePlayer();if(hls){hls.destroy();hls=null}const st=$('#stage');st.innerHTML='';
 if(isVid(it.url)){const v=document.createElement('video');v.controls=true;v.autoplay=true;v.playsInline=true;st.appendChild(v);if(/\.m3u8/i.test(it.url)&&window.Hls&&Hls.isSupported()){hls=new Hls({lowLatencyMode:true});hls.loadSource(it.url);hls.attachMedia(v);hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal)toast('تعذّر تشغيل الرابط، تحقق من CORS أو الرابط')})}else{v.src=it.url;v.onerror=()=>toast('تعذّر تشغيل البث')}v.play().catch(()=>{})}
-else{const f=document.createElement('iframe');f.src=toEmbed(it.url);f.allow='autoplay;fullscreen;picture-in-picture;encrypted-media';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';st.appendChild(f)}
+else{const f=document.createElement('iframe');f.src=toEmbed(it.url);f.allow='autoplay;fullscreen;picture-in-picture;encrypted-media';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation');st.appendChild(f)}
 const n=$('#now');n.innerHTML='<span class="tag">مباشر</span><div><b>'+esc(it.title)+'</b><br><small>'+esc(it.league||'')+'</small></div>';n.classList.remove('swap');void n.offsetWidth;n.classList.add('swap');fillView();scrollTo({top:0,behavior:'smooth'})}
 
 /* ---------- matches & results (TheSportsDB) ---------- */
@@ -294,7 +339,7 @@ async function getEvents(kind,id){const k=kind+id,c=evCache[k];if(c&&Date.now()-
 const evTime=e=>{const s=e.strTimestamp?(/Z|\+/.test(e.strTimestamp)?e.strTimestamp:e.strTimestamp+'Z'):(e.dateEvent+'T'+(e.strTime||'00:00:00')+'Z');const d=new Date(s);return isNaN(d)?null:d};
 const fmt=d=>d?d.toLocaleString('ar',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
 async function showEvents(kind,id,el,limit){if(!el)return;el.innerHTML='<div class="sk"></div><div class="sk"></div><div class="sk"></div>';try{let d=[...await getEvents(kind,id)].sort((a,b)=>((evTime(a)||0)-(evTime(b)||0))*(kind==='next'?1:-1));if(limit)d=d.slice(0,limit);if(!el.isConnected)return;if(!d.length){el.innerHTML='<div class="emptylist">لا توجد بيانات متاحة لهذا الدوري حالياً</div>';return}el.innerHTML='';d.forEach((e,i)=>el.appendChild(evCard(e,kind,i)))}catch(x){if(!el.isConnected)return;el.innerHTML='<div class="emptylist">تعذّر تحميل البيانات<button class="btn" id="retry">إعادة المحاولة</button></div>';$('#retry').onclick=()=>{delete evCache[kind+id];showEvents(kind,id,el,limit)}}}
-function team(n,b){return '<div class="tm">'+(b?'<img loading="lazy" src="'+esc(b)+'/small" alt="" onerror="this.outerHTML=\'<div class=ph>⚽</div>\'">':'<div class="ph">⚽</div>')+'<span>'+esc(n)+'</span></div>'}
+function team(n,b,raw){return '<div class="tm">'+(b?'<img loading="lazy" src="'+esc(b)+(raw?'':'/small')+'" alt="" onerror="this.outerHTML=\'<div class=ph>⚽</div>\'">':'<div class="ph">⚽</div>')+'<span>'+esc(n)+'</span></div>'}
 function evCard(e,kind,i){const d=document.createElement('article');d.className='mcard in';d.style.animationDelay=i*60+'ms';const t=evTime(e),past=kind==='past';const score=past&&e.intHomeScore!=null&&e.intHomeScore!==''?e.intHomeScore+' - '+e.intAwayScore:'VS';
 const more=[e.strLeague,e.strRound?'الجولة '+e.strRound:'',e.strVenue?'الملعب: '+e.strVenue:'',e.strStatus&&e.strStatus!=='Not Started'?'الحالة: '+e.strStatus:'',e.strSeason?'الموسم '+e.strSeason:'',e.dateEvent||''].filter(Boolean);
 d.innerHTML=team(e.strHomeTeam,e.strHomeTeamBadge)+'<div class="sc"><strong>'+esc(score)+'</strong><small>'+esc(fmt(t)||e.dateEvent||'')+'</small></div>'+team(e.strAwayTeam,e.strAwayTeamBadge)+'<div class="more">'+more.map(esc).join(' · ')+'</div>';d.onclick=()=>d.classList.toggle('open');return d}
@@ -302,9 +347,9 @@ d.innerHTML=team(e.strHomeTeam,e.strHomeTeamBadge)+'<div class="sc"><strong>'+es
 /* ---------- prefs / items ---------- */
 async function togglePref(kind,id){if(!user){toast('سجّل الدخول لحفظ تفضيلاتك');return}const a=new Set(prefs[kind]||[]);a.has(id)?a.delete(id):a.add(id);prefs[kind]=[...a];await safe(savePrefs);render();toast(a.has(id)?(kind==='favorites'?'أضيفت للمفضلة ★':'تمت إضافتها للمتابعة'):'تمت الإزالة')}
 async function savePrefs(){const data={favorites:prefs.favorites||[],tracked:prefs.tracked||[],updatedAt:firebase.firestore.FieldValue.serverTimestamp()};await db.collection('users').doc(user.uid).set(data,{merge:true});if(family){await db.collection('families').doc(family.id).collection('memberPrefs').doc(user.uid).set({favorites:data.favorites,tracked:data.tracked,name:user.displayName||user.email},{merge:true});familyPrefs[user.uid]=data}}
-function deleteItem(it,el){if(it.fixed||!user)return;el?.classList.add('gone');setTimeout(()=>db.collection('users').doc(user.uid).collection('matches').doc(it.id).delete().then(()=>toast('تم حذف البث')).catch(()=>{el?.classList.remove('gone');toast('تعذّر الحذف')}),330)}
-function loadPublic(){fetch('matches.json',{cache:'no-cache'}).then(r=>r.json()).then(x=>{publicItems=Array.isArray(x)?x.filter(a=>a&&a.id&&a.url).map(a=>({...a,fixed:true})):[]}).catch(()=>{publicItems=[]}).finally(()=>{items=[...publicItems,...cloud];loadUserMatches()})}
-async function loadUserMatches(){if(unsub){unsub();unsub=null}if(!user){items=[...publicItems];render();return}unsub=db.collection('users').doc(user.uid).collection('matches').orderBy('createdAt','desc').onSnapshot(sn=>{cloud=sn.docs.map(d=>({...d.data(),id:d.id,owner:user.uid}));items=[...publicItems,...cloud];render()},()=>{items=[...publicItems];render()})}
+function deleteItem(it,el){if(it.fixed||!user)return;if(it.global){if(!(isAdmin||it.createdBy===user.uid)||!confirm('حذف هذا البث للجميع؟'))return}el?.classList.add('gone');const ref=it.global?db.collection('streams').doc(it.id):db.collection('users').doc(user.uid).collection('matches').doc(it.id);setTimeout(()=>ref.delete().then(()=>toast('تم حذف البث')).catch(()=>{el?.classList.remove('gone');toast('تعذّر الحذف')}),330)}
+function loadPublic(){fetch('matches.json',{cache:'no-cache'}).then(r=>r.json()).then(x=>{publicItems=Array.isArray(x)?x.filter(a=>a&&a.id&&a.url).map(a=>({...a,fixed:true})):[]}).catch(()=>{publicItems=[]}).finally(()=>{rebuildItems();loadUserMatches()})}
+async function loadUserMatches(){if(unsub){unsub();unsub=null}if(!user){cloud=[];rebuildItems();render();return}unsub=db.collection('users').doc(user.uid).collection('matches').orderBy('createdAt','desc').onSnapshot(sn=>{cloud=sn.docs.map(d=>({...d.data(),id:d.id,owner:user.uid}));rebuildItems();render()},()=>{cloud=[];rebuildItems();render()})}
 
 /* ---------- add dialog + preview ---------- */
 function closeDlg(d){if(!d.open)return;d.classList.add('out');setTimeout(()=>{d.close();d.classList.remove('out')},240)}
@@ -313,9 +358,14 @@ $('#familyForm').addEventListener('submit',e=>e.preventDefault());
 let bulk=false;const pv={thumb:'',hls:null,timer:null};
 function setTab(b){bulk=b;$('#pane-one').hidden=b;$('#pane-bulk').hidden=!b;$('#tab-one').classList.toggle('active',!b);$('#tab-bulk').classList.toggle('active',b);$('#f-title').required=$('#f-url').required=!b}
 $('#tab-one').onclick=()=>setTab(false);$('#tab-bulk').onclick=()=>setTab(true);
-function openAdd(){if(FB&&!user){toast('سجّل الدخول أولاً');return}setTab(false);pvReset(true);$('#matchDlg').showModal()}window.openAdd=openAdd;
+function setScope(v){scope='global'}
+function setExp(ms,at){expMs=ms;$$('#expChips .chip').forEach(c=>c.classList.toggle('active',!at&&+c.dataset.m===ms));$('#expAt').value=at||''}
+$$('#expChips .chip').forEach(c=>c.onclick=()=>setExp(+c.dataset.m,''));
+$('#expAt').oninput=e=>{if(e.target.value){expMs=0;$$('#expChips .chip').forEach(c=>c.classList.remove('active'))}};
+function openAdd(){if(FB&&!user){toast('سجّل الدخول أولاً');return}editId=null;setTab(false);pvReset(true);$('#tabs2').hidden=false;$('#mTitle').textContent='إضافة بث';$('#adminOpts').hidden=!isAdmin;setScope('global');setExp(0,'');$('#matchDlg').showModal()}window.openAdd=openAdd;
+function openEdit(it){editId=it.id;setTab(false);$('#tabs2').hidden=true;$('#mTitle').textContent='تعديل بث';$('#adminOpts').hidden=!isAdmin;setScope('global');$('#f-title').value=it.title;$('#f-league').value=it.league||'';$('#f-url').value=it.url;setExp(0,it.expiresAt?toLocalInput(it.expiresAt):'');$('#matchDlg').showModal();runPreview(it.url);pv.thumb=it.thumb||pv.thumb}
 function pvReset(msg){clearTimeout(pv.timer);if(pv.hls){pv.hls.destroy();pv.hls=null}pv.thumb='';$('#pvbox').innerHTML=msg?'<div class="pvmsg">أدخل رابط البث لتظهر المعاينة</div>':''}
-$('#matchDlg').addEventListener('close',()=>pvReset(true));
+$('#matchDlg').addEventListener('close',()=>{pvReset(true);editId=null;$('#tabs2').hidden=false;$('#mTitle').textContent='إضافة بث'});
 $('#f-url').addEventListener('input',e=>{clearTimeout(pv.timer);const u=e.target.value.trim();pv.timer=setTimeout(()=>runPreview(u),550)});
 function runPreview(u){pvReset(false);const box=$('#pvbox');if(!/^https?:\/\//i.test(u)){box.innerHTML='<div class="pvmsg">أدخل رابط البث لتظهر المعاينة</div>';return}
 const yt=ytId(u);if(yt){pv.thumb='https://img.youtube.com/vi/'+yt+'/mqdefault.jpg';box.innerHTML='<img src="'+pv.thumb+'" alt="معاينة">';return}
@@ -324,7 +374,7 @@ const fail=()=>{if(done)return;done=true;box.innerHTML='<div class="pvmsg">تع�
 v.addEventListener('playing',()=>{if(done)return;done=true;clearTimeout(to);box.querySelector('.pvmsg')?.remove();v.style.opacity=1;setTimeout(()=>{try{const c=document.createElement('canvas');c.width=320;c.height=180;c.getContext('2d').drawImage(v,0,0,320,180);pv.thumb=c.toDataURL('image/jpeg',.6)}catch(e){}},900)});
 v.addEventListener('error',()=>{clearTimeout(to);fail()});
 if(/\.m3u8/i.test(u)&&window.Hls&&Hls.isSupported()){pv.hls=new Hls();pv.hls.loadSource(u);pv.hls.attachMedia(v);pv.hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal){clearTimeout(to);fail()}})}else v.src=u;v.play().catch(()=>{});return}
-box.innerHTML='<iframe src="'+esc(u)+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>'}
+box.innerHTML='<iframe src="'+esc(u)+'" loading="lazy" sandbox="allow-scripts allow-same-origin" referrerpolicy="strict-origin-when-cross-origin"></iframe>'}
 const nameFrom=u=>{try{const x=new URL(u);return (x.pathname.split('/').filter(Boolean).pop()||x.host).slice(0,40)}catch(e){return u.slice(0,40)}};
 function parseM3U(t){const out=[];let m=null;t.split(/\r?\n/).forEach(x=>{x=x.trim();if(x.startsWith('#EXTINF')){m={title:(x.split(',').slice(1).join(',')||'').trim(),league:(x.match(/group-title="([^"]*)"/)||[])[1]||'',thumb:(x.match(/tvg-logo="([^"]*)"/)||[])[1]||''}}else if(/^https?:\/\//i.test(x)){out.push({title:m?.title||nameFrom(x),league:m?.league||'',thumb:m?.thumb||'',url:x});m=null}});return out}
 function parseBulk(t){if(/#EXTM3U|#EXTINF/i.test(t))return parseM3U(t);return t.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split('|').map(x=>x.trim());const u=p.find(x=>/^https?:\/\//i.test(x));if(!u)return null;const r=p.filter(x=>x!==u);return{title:r[0]||nameFrom(u),league:r[1]||'',url:u}}).filter(Boolean)}
@@ -332,8 +382,12 @@ $('#f-m3u').onchange=async e=>{const f=e.target.files[0];if(f){$('#bulkText').va
 $('#m3uGo').onclick=async()=>{const u=$('#m3uUrl').value.trim();if(!/^https?:\/\//i.test(u)){toast('أدخل رابط قائمة صالح');return}try{const r=await fetch(u);if(!r.ok)throw 0;$('#bulkText').value=await r.text();toast('تم جلب القائمة، اضغط حفظ')}catch(e){toast('تعذّر جلب القائمة (قد يمنع الخادم CORS). حمّل الملف وارفعه بدلاً من ذلك')}};
 $('#matchForm').onsubmit=async e=>{e.preventDefault();if(e.submitter?.value!=='ok')return;if(!user){toast('سجّل الدخول أولاً');return}
 let list;if(bulk){list=parseBulk($('#bulkText').value);if(!list.length){toast('لم أجد روابط صالحة');return}}else list=[{title:$('#f-title').value.trim(),league:$('#f-league').value.trim(),url:$('#f-url').value.trim(),thumb:pv.thumb}];
-try{const coll=db.collection('users').doc(user.uid).collection('matches');for(let i=0;i<list.length;i+=400){const b=db.batch();list.slice(i,i+400).forEach(x=>{const d={title:x.title,league:x.league||'',url:x.url,createdAt:firebase.firestore.FieldValue.serverTimestamp()};if(x.thumb&&x.thumb.length<150000)d.thumb=x.thumb;b.set(coll.doc(),d)});await b.commit()}
-closeDlg($('#matchDlg'));e.target.reset();$('#bulkText').value='';toast('تمت إضافة '+list.length+' بث ✓')}catch(x){console.error(x);toast('تعذّرت الإضافة: انشر قواعد Firestore الجديدة')}};
+const toGlobal=true;let exp=null;if(isAdmin){const at=$('#expAt').value;exp=at?new Date(at).getTime():(expMs?Date.now()+expMs:null);if(exp&&exp<=Date.now()){toast('وقت الحذف يجب أن يكون في المستقبل');return}}
+if(list.some(x=>!/^https?:\/\//i.test(x.url))){toast('الرابط يجب أن يبدأ بـ https');return}
+const ts=exp?firebase.firestore.Timestamp.fromMillis(exp):null,sv=firebase.firestore.FieldValue.serverTimestamp();
+try{if(editId){const up={title:list[0].title,league:list[0].league,url:list[0].url,thumb:list[0].thumb||''};if(isAdmin)up.expiresAt=ts;await db.collection('streams').doc(editId).update(up)}
+else{const coll=toGlobal?db.collection('streams'):db.collection('users').doc(user.uid).collection('matches');for(let i=0;i<list.length;i+=400){const b=db.batch();list.slice(i,i+400).forEach(x=>{const d={title:x.title,league:x.league||'',url:x.url,createdAt:sv};if(x.thumb&&x.thumb.length<150000)d.thumb=x.thumb;if(toGlobal){d.expiresAt=ts;d.createdBy=user.uid}b.set(coll.doc(),d)});await b.commit()}}
+closeDlg($('#matchDlg'));e.target.reset();$('#bulkText').value='';toast(editId?'تم تعديل البث ✓':'تمت إضافة '+list.length+' بث ✓')}catch(x){console.error(x);toast('تعذّرت العملية: انشر قواعد Firestore الجديدة')}};
 
 /* ---------- family ---------- */
 function familyUI(){const body=$('#familyBody');if(!family){body.innerHTML='<p class="muted" style="margin-top:12px">أنشئ عائلة لمشاركة المفضلات والمتابعة، أو انضم باستخدام رمز الدعوة.</p><label>اسم العائلة</label><input id="newFamilyName" class="rtl" placeholder="عائلتي"><div class="row"><button type="button" class="btn" id="createFamily">إنشاء عائلة</button></div><hr style="border-color:var(--line);margin:18px 0"><label>رمز الدعوة</label><input id="joinCode" placeholder="مثال: A7K2Q9"><div class="row"><button type="button" class="btn ghost" id="joinFamily">انضمام</button></div>';$('#createFamily').onclick=()=>safe(createFamily);$('#joinFamily').onclick=()=>safe(joinFamily);return}
@@ -346,9 +400,58 @@ async function leaveFamily(){if(!family)return;if(family.ownerId===user.uid){con
 async function loadFamily(){if(!user)return;const ud=await db.collection('users').doc(user.uid).get(),data=ud.data()||{};prefs={favorites:data.favorites||[],tracked:data.tracked||[]};family=null;familyPrefs={};if(data.familyId)try{const fd=await db.collection('families').doc(data.familyId).get();if(fd.exists){family={id:fd.id,...fd.data()};const ss=await db.collection('families').doc(fd.id).collection('memberPrefs').get();ss.forEach(x=>familyPrefs[x.id]=x.data())}}catch(e){family=null;familyPrefs={};console.warn(e)}renderProfile();render()}
 function renderProfile(){const p=$('#profile');p.hidden=!user;if(user)p.textContent=initials();updateDrawer()}
 
+/* ---------- admin / games / feedback ---------- */
+const gStatus={upcoming:'قادمة',live:'مباشرة',finished:'انتهت'};
+let gq='',glg='all',gSt='upcoming',cType='bug';
+function rebuildItems(){const n=Date.now();items=[...publicItems,...globalStreams.filter(x=>isAdmin||!x.expiresAt||x.expiresAt>n),...cloud]}
+const relT=ms=>{const m=Math.round((ms-Date.now())/60000);if(m<60)return 'بعد '+Math.max(m,1)+' د';const h=Math.round(m/60);return h<48?'بعد '+h+' س':'بعد '+Math.round(h/24)+' يوم'};
+const expLabel=it=>'للجميع · '+(it.expiresAt?'يُحذف '+relT(it.expiresAt):'بدون انتهاء');
+const toLocalInput=ms=>{const d=new Date(ms-new Date(ms).getTimezoneOffset()*6e4);return d.toISOString().slice(0,16)};
+function stopSubs(){unsubs.forEach(f=>f());unsubs=[];globalStreams=[];games=[];inbox=[]}
+function startSubs(){stopSubs();
+unsubs.push(db.collection('streams').orderBy('createdAt','desc').onSnapshot(sn=>{globalStreams=sn.docs.map(d=>{const x=d.data();return{...x,id:d.id,global:true,expiresAt:x.expiresAt?.toMillis?.()||null}});rebuildItems();if(isAdmin)purgeExpired();render()},e=>console.warn(e)));
+unsubs.push(db.collection('games').onSnapshot(sn=>{games=sn.docs.map(d=>{const x=d.data();return{...x,id:d.id,kickoff:x.kickoff?.toMillis?.()||null}});render()},e=>console.warn(e)));
+if(isAdmin)unsubs.push(db.collection('feedback').orderBy('createdAt','desc').limit(100).onSnapshot(sn=>{inbox=sn.docs.map(d=>{const x=d.data();return{...x,id:d.id,t:x.createdAt?.toMillis?.()||null}});render()},e=>console.warn(e)))}
+function purgeExpired(){const n=Date.now();globalStreams.filter(x=>x.expiresAt&&x.expiresAt<=n).forEach(x=>db.collection('streams').doc(x.id).delete().catch(()=>{}))}
+setInterval(()=>{if(!user)return;const b=items.length;if(isAdmin)purgeExpired();rebuildItems();if(items.length!==b)render()},30000);
+
+function gameCard(g,i){const d=document.createElement('article');const k='g'+g.id;d.className='mcard game'+(seen.has(k)?'':' in');seen.add(k);d.style.animationDelay=i*60+'ms';
+const done=g.status!=='upcoming';const sc=done?(g.homeScore??'-')+' - '+(g.awayScore??'-'):'VS';
+d.innerHTML=team(g.home,g.homeLogo,true)+'<div class="sc"><span class="tag gs '+g.status+'">'+(gStatus[g.status]||'')+'</span><strong>'+esc(sc)+'</strong><small>'+esc(g.kickoff?fmt(new Date(g.kickoff)):'')+'</small></div>'+team(g.away,g.awayLogo,true)+'<div class="more">'+[g.league,g.note].filter(Boolean).map(esc).join(' · ')+'</div>'+(isAdmin?'<div class="gctl"><button class="mini" data-a="edit" title="تعديل">'+ic('edit')+'</button><button class="mini del" data-a="del" title="حذف">'+ic('trash')+'</button></div>':'');
+d.onclick=e=>{const a=e.target.closest('[data-a]');if(a){e.stopPropagation();if(a.dataset.a==='edit')openGame(g);else if(confirm('حذف هذه المباراة للجميع؟')){d.classList.add('gone');setTimeout(()=>db.collection('games').doc(g.id).delete().catch(()=>{d.classList.remove('gone');toast('تعذّر الحذف')}),330)}return}d.classList.toggle('open')};return d}
+function fillExtra(){const gl=$('#glist');
+if(gl){const arr=games.filter(g=>view==='results'?g.status==='finished':g.status!=='finished').sort((a,b)=>((a.kickoff||0)-(b.kickoff||0))*(view==='results'?-1:1));gl.innerHTML='';gl.style.display=arr.length?'':'none';arr.forEach((g,i)=>gl.appendChild(gameCard(g,i)))}
+const gv=$('#gamesList');if(gv){const ls=[...new Set(games.map(g=>g.league).filter(Boolean))];if(glg!=='all'&&!ls.includes(glg))glg='all';const ch=$('#gchips');ch.innerHTML='';ch.style.display=ls.length>1?'flex':'none';['all',...ls].forEach(x=>{const b=document.createElement('button');b.className='chip'+(glg===x?' active':'');b.textContent=x==='all'?'الكل':x;b.onclick=()=>{glg=x;fillExtra()};ch.appendChild(b)});const k=gq.trim().toLowerCase();const arr=games.filter(g=>(glg==='all'||g.league===glg)&&(!k||(g.home+' '+g.away+' '+(g.league||'')).toLowerCase().includes(k))).sort((a,b)=>(b.kickoff||0)-(a.kickoff||0));$('#gc').textContent='('+arr.length+')';gv.innerHTML='';if(!arr.length)gv.innerHTML='<div class="emptylist">'+(games.length?'لا توجد نتائج مطابقة':'لا توجد مباريات مضافة بعد')+'</div>';arr.forEach((g,i)=>gv.appendChild(gameCard(g,i)))}
+const ib=$('#ibox');if(ib){$('#ic').textContent='('+inbox.length+')';ib.innerHTML='';if(!inbox.length)ib.innerHTML='<div class="emptylist">لا توجد رسائل</div>';const TL={bug:'خطأ',idea:'اقتراح',other:'أخرى'};inbox.forEach(m=>{const d=document.createElement('article');d.className='gstep';d.innerHTML='<b>'+ic('mail')+'</b><div style="flex:1;min-width:0"><h3>'+(TL[m.type]||'')+(m.email?' · '+esc(m.email):'')+'</h3><p>'+esc(m.message)+'</p><p class="muted" style="font-size:11px">'+esc(m.t?fmt(new Date(m.t)):'')+'</p></div><button class="mini del" title="حذف">'+ic('trash')+'</button>';d.querySelector('.mini').onclick=()=>db.collection('feedback').doc(m.id).delete();ib.appendChild(d)})}}
+/* game editor */
+function setLogo(el,u){u=(u||'').trim();if(!/^https?:\/\//i.test(u)){el.innerHTML='<span>معاينة</span>';return}el.innerHTML='<img src="'+esc(u)+'" alt="" onerror="this.parentNode.innerHTML=\'<span>تعذّر التحميل</span>\'">'}
+let lt1,lt2;$('#g-hl').oninput=e=>{clearTimeout(lt1);lt1=setTimeout(()=>setLogo($('#pv-h'),e.target.value),400)};$('#g-al').oninput=e=>{clearTimeout(lt2);lt2=setTimeout(()=>setLogo($('#pv-a'),e.target.value),400)};
+function setGSt(s){gSt=s;$$('#g-status .chip').forEach(c=>c.classList.toggle('active',c.dataset.s===s))}
+$$('#g-status .chip').forEach(c=>c.onclick=()=>setGSt(c.dataset.s));
+function openGame(g){editGame=g||null;$('#gTitle').textContent=g?'تعديل مباراة':'إضافة مباراة';const v=(i,x)=>$(i).value=x??'';v('#g-home',g?.home);v('#g-away',g?.away);v('#g-hl',g?.homeLogo);v('#g-al',g?.awayLogo);v('#g-hs',g?.homeScore);v('#g-as',g?.awayScore);v('#g-league',g?.league);v('#g-note',g?.note);$('#g-time').value=g?.kickoff?toLocalInput(g.kickoff):'';setGSt(g?.status||'upcoming');setLogo($('#pv-h'),g?.homeLogo);setLogo($('#pv-a'),g?.awayLogo);$('#gameDlg').showModal()}window.openGame=openGame;
+$('#gameForm').onsubmit=async e=>{e.preventDefault();if(e.submitter?.value!=='ok')return;if(!isAdmin)return;const n=x=>x===''?null:Number(x);const t=$('#g-time').value;
+const d={home:$('#g-home').value.trim(),away:$('#g-away').value.trim(),homeLogo:$('#g-hl').value.trim(),awayLogo:$('#g-al').value.trim(),homeScore:n($('#g-hs').value),awayScore:n($('#g-as').value),status:gSt,league:$('#g-league').value.trim(),note:$('#g-note').value.trim(),kickoff:t?firebase.firestore.Timestamp.fromDate(new Date(t)):null,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+try{if(editGame)await db.collection('games').doc(editGame.id).update(d);else await db.collection('games').add({...d,createdAt:firebase.firestore.FieldValue.serverTimestamp()});closeDlg($('#gameDlg'));toast('تم حفظ المباراة ✓')}catch(x){console.error(x);toast('تعذّر الحفظ: تحقق من صلاحيات المدير')}};
+/* feedback */
+function openContact(){$('#cMsg').value='';$('#contactDlg').showModal()}
+$$('#cTypes .chip').forEach(c=>c.onclick=()=>{cType=c.dataset.t;$$('#cTypes .chip').forEach(x=>x.classList.toggle('active',x===c))});
+$('#lcontact').onclick=openContact;
+$('#contactForm').onsubmit=async e=>{e.preventDefault();if(e.submitter?.value!=='ok')return;const m=$('#cMsg').value.trim();if(!m){toast('اكتب رسالتك أولاً');return}try{await db.collection('feedback').add({type:cType,message:m.slice(0,1000),email:$('#cMail').value.trim().slice(0,120),createdAt:firebase.firestore.FieldValue.serverTimestamp()});closeDlg($('#contactDlg'));toast('تم إرسال رسالتك، شكراً لك')}catch(x){console.error(x);toast('تعذّر الإرسال')}};
+/* developer gateway (glass transition) + sign-in */
+function glass(mid){const g=$('#glass');g.hidden=false;g.classList.remove('go');void g.offsetWidth;g.classList.add('go');setTimeout(mid,560);setTimeout(()=>{g.hidden=true;g.classList.remove('go')},1320)}
+$('#ldev').onclick=()=>$('#devDlg').showModal();
+$('#devGo').onclick=()=>{closeDlg($('#devDlg'));setTimeout(()=>glass(()=>{const a=$('#adminPage');a.classList.remove('out');a.hidden=false}),220)};
+$('#aBack').onclick=()=>glass(()=>{$('#adminPage').hidden=true;$('#aerr').textContent=''});
+$('#aform').onsubmit=async e=>{e.preventDefault();$('#aerr').textContent='';adminChecking=true;let c=null;
+try{c=await auth.signInWithEmailAndPassword($('#aemail').value.trim(),$('#apass').value+$('#apin').value);const ok=(await db.collection('admins').doc(c.user.uid).get()).exists;if(!ok){await auth.signOut();c=null}}catch(x){c=null}
+if(!c){setTimeout(()=>{adminChecking=false},500);$('#aerr').textContent='بيانات الدخول غير صحيحة';return}adminChecking=false;$('#aform').reset();await onUser(c.user)};
+async function onUser(u){user=u;if(!u){stopSubs();isAdmin=false;if(unsub){unsub();unsub=null}stopPlayer();current=null;togglePlayer();family=null;familyPrefs={};prefs={favorites:[],tracked:[]};cloud=[];rebuildItems();showLogin();renderProfile();render();return}
+isAdmin=false;try{isAdmin=(await db.collection('admins').doc(u.uid).get()).exists}catch(e){}
+hideLogin();startSubs();await loadFamily();loadPublic()}
+
 /* ---------- auth ---------- */
-function showLogin(){const o=$('#login');o.classList.remove('out');o.hidden=false}
-function hideLogin(){const o=$('#login');if(o.hidden)return;o.classList.add('out');setTimeout(()=>{if(o.classList.contains('out'))o.hidden=true},620)}
+function showLogin(){const o=$('#login'),a=$('#adminPage');a.hidden=true;a.classList.remove('out');o.classList.remove('out');o.hidden=false}
+function hideLogin(){['#login','#adminPage'].forEach(q=>{const o=$(q);if(o.hidden)return;o.classList.add('out');setTimeout(()=>{if(o.classList.contains('out'))o.hidden=true},620)})}
 function leaveApp(){closeDrawer();const a=$('#app');a.classList.add('leaving');setTimeout(()=>auth.signOut().finally(()=>a.classList.remove('leaving')),440)}
 function authUI(){if(!FB){renderProfile();loadPublic();return}showLogin();firebase.initializeApp(SPOT_FIREBASE);auth=firebase.auth();db=firebase.firestore();let mode='in';
 const ERR={'auth/invalid-credential':'البريد أو كلمة المرور غير صحيحة','auth/invalid-email':'البريد الإلكتروني غير صالح','auth/email-already-in-use':'هذا البريد مسجّل مسبقاً','auth/weak-password':'كلمة المرور ضعيفة (6 أحرف على الأقل)','auth/too-many-requests':'محاولات كثيرة، حاول لاحقاً','auth/network-request-failed':'تحقق من الاتصال بالإنترنت','auth/unauthorized-domain':'أضف نطاق الموقع في Authorized domains','auth/missing-email':'اكتب بريدك أولاً','auth/user-not-found':'لا يوجد حساب بهذا البريد','auth/operation-not-allowed':'فعّل Email/Password من Firebase Authentication','auth/missing-password':'اكتب كلمة المرور'};
@@ -357,7 +460,7 @@ const set=m=>{mode=m;$('#lname-w').hidden=m!=='up';$('#lgo').textContent=m==='up
 $('#ltab-in').onclick=()=>set('in');$('#ltab-up').onclick=()=>set('up');
 $('#lform').onsubmit=async e=>{e.preventDefault();try{if(mode==='up'){const c=await auth.createUserWithEmailAndPassword($('#lemail').value.trim(),$('#lpass').value);const n=$('#lname').value.trim();if(n){await c.user.updateProfile({displayName:n});renderProfile()}await db.collection('users').doc(c.user.uid).set({name:n,email:c.user.email,favorites:[],tracked:[],createdAt:firebase.firestore.FieldValue.serverTimestamp()})}else await auth.signInWithEmailAndPassword($('#lemail').value.trim(),$('#lpass').value)}catch(x){err(x)}};
 $('#lforgot').onclick=async()=>{if(!$('#lemail').value.trim()){$('#lerr').textContent='اكتب بريدك أولاً';return}try{await auth.sendPasswordResetEmail($('#lemail').value.trim());toast('أرسلنا رابط إعادة التعيين لبريدك')}catch(x){err(x)}};
-auth.onAuthStateChanged(async u=>{user=u;if(!u){if(unsub){unsub();unsub=null}stopPlayer();current=null;togglePlayer();family=null;familyPrefs={};prefs={favorites:[],tracked:[]};cloud=[];items=[...publicItems];showLogin();renderProfile();render()}else{hideLogin();await loadFamily();loadPublic()}})}
+auth.onAuthStateChanged(u=>{if(adminChecking)return;onUser(u)})}
 
 buildDrawer();$('#stage').innerHTML=EMPTY;$('#now').innerHTML='<span class="muted">اختر بثاً من القائمة لبدء المشاهدة</span>';render();authUI();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
