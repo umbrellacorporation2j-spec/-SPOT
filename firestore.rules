@@ -13,6 +13,10 @@ service cloud.firestore {
             && (request.resource.data.replayUrl == ''
                 || request.resource.data.replayUrl.matches('^https?://.*')));
     }
+    function autoOk() {
+      return exists(/databases/$(database)/documents/settings/app)
+        && get(/databases/$(database)/documents/settings/app).data.get('autoApprove', false) == true;
+    }
     function isFamilyMember(fid) {
       return signedIn()
         && exists(/databases/$(database)/documents/families/$(fid))
@@ -42,6 +46,25 @@ service cloud.firestore {
         && request.resource.data.url.matches('^https?://.*')
         && okReplay();
       allow update, delete: if isAdmin();
+    }
+
+    match /videos/{id} {
+      allow read: if signedIn() && (resource.data.status == 'approved' || isAdmin());
+      allow create: if signedIn()
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.title is string && request.resource.data.title.size() <= 150
+        && request.resource.data.url is string && request.resource.data.url.size() <= 2000
+        && request.resource.data.url.matches('^https?://.*')
+        && (isAdmin()
+            || (request.resource.data.get('expiresAt', null) == null
+                && (request.resource.data.status == 'pending'
+                    || (request.resource.data.status == 'approved' && autoOk()))));
+      allow update, delete: if isAdmin();
+    }
+
+    match /settings/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
     }
 
     match /channels/{id} {
