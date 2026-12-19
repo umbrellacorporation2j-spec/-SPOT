@@ -113,6 +113,20 @@ service cloud.firestore {
       allow read, delete: if isAdmin();
     }
 
+    // رسائل رمز التحقق: يرسلها المستخدم المسجّل إلى بريده المعتمد فقط
+    match /mail/{id} {
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.to is string
+        && (request.resource.data.to == request.auth.token.email
+            || request.resource.data.to == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('twoStep', {}).get('email', ''))
+        && request.resource.data.message.subject is string
+        && request.resource.data.message.subject.size() <= 120
+        && request.resource.data.message.text is string
+        && request.resource.data.message.text.size() <= 1000;
+      allow read, update, delete: if false;
+    }
+
     match /users/{uid} {
       allow read, create, update: if self(uid);
       allow delete: if false;

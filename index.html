@@ -298,6 +298,37 @@ html[data-theme=light] .sheet .handle{background:#00000030}
 .authcancel{margin-top:8px;min-width:150px;padding:12px 26px;border:1px solid #ffffff40;border-radius:30px;background:#ffffff12;color:#fff;font:700 14px 'Readex Pro',Tahoma,sans-serif;cursor:pointer;backdrop-filter:blur(8px)}
 .authcancel:active{transform:scale(.97)}
 html[data-theme=light] .authcancel{background:#00000010;border-color:#00000030;color:#16161a}
+
+/* account + two-step + sub tabs */
+.subtabs{margin:4px 0 14px}
+.acct{display:flex;flex-direction:column;gap:16px;max-width:560px}
+.acard{border:1px solid var(--line);border-radius:16px;padding:16px;background:linear-gradient(160deg,#1a0000,#101012 55%)}
+html[data-theme=light] .acard{background:linear-gradient(160deg,#fff0ee,#fff 55%)}
+.acard h3{font-size:15px;margin-bottom:6px}
+.acard p{font-size:12px;color:var(--muted);line-height:1.8}
+.acard label{display:block;font-size:12px;color:var(--muted);margin:12px 0 5px}
+.acard .btn{width:100%;margin-top:14px}
+.acard .row .btn{flex:1}
+.astat{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;padding:5px 12px;border-radius:20px;background:#ffffff14;margin-top:8px}
+.astat.on{background:#0a3d1e;color:#7ee2a8}
+.astat.off{background:#3d0a0a;color:#ff9d94}
+.codein{font-size:26px!important;letter-spacing:10px;text-align:center;direction:ltr;font-weight:700}
+.countdown{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:16px;text-align:start}
+.ringwrap{position:relative;width:84px;height:84px;flex:none}
+.ring{width:84px;height:84px;display:block}
+.ring circle{fill:none;stroke-width:6}
+.ringbg{stroke:#2196f32e}
+.ringfg{stroke:#2196f3;stroke-linecap:round;stroke-dasharray:213.63;stroke-dashoffset:0;transform:rotate(90deg);transform-origin:center;transition:stroke-dashoffset .1s linear,stroke .3s}
+.ringnum{position:absolute;inset:0;display:grid;place-items:center;font-size:24px;font-weight:700;color:#2196f3}
+.countdown.expired .ringfg{stroke:#ff3b30}
+.countdown.expired .ringnum{color:#ff3b30}
+.ringtxt b{display:block;font-size:15px}
+.ringtxt span{display:block;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.7}
+.aerr2{color:#ff8178;font-size:12px;min-height:18px;margin-top:8px;text-align:center}
+.gate{position:fixed;inset:0;z-index:92;display:grid;place-items:center;padding:20px;overflow:auto;background:radial-gradient(ellipse at 50% 0,#e1060055,transparent 55%),#000}
+html[data-theme=light] .gate{background:radial-gradient(ellipse at 50% 0,#e1060033,transparent 55%),#f3f3f6}
+.gate .lcard{width:min(410px,100%)}
+.gate .btn{width:100%;margin-top:12px}
 </style>
 </head>
 <body>
@@ -347,8 +378,9 @@ html[data-theme=light] .authcancel{background:#00000010;border-color:#00000030;c
 
 <div id="login" class="login" hidden><div class="ltop"><button id="lcontact" class="tbtn" aria-label="تواصل معنا" title="أبلغ عن خطأ أو اقتراح"><svg class="ic"><use href="#i-user"/></svg></button><button id="ldev" class="tbtn" aria-label="المشاركة مع مطوّري التطبيقات"><svg class="ic"><use href="#i-door"/></svg><span>المشاركة مع مطوّري التطبيقات</span></button></div><div class="lcard"><img src="icon-192.png" alt="SPOT"><h1>سبوت SPOT</h1><p>سجّل دخولك واحفظ مبارياتك ومفضلات عائلتك</p><div id="lerr" class="lerr" role="alert"></div><div class="lmain" id="lmain"><button class="btn gbtn" id="lgoogle" type="button"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>تسجيل دخول بجوجل</span></button><button class="btn morebtn" id="lmore" type="button">المزيد</button></div><div id="lemailpane" hidden><div class="tabs"><button class="chip active" id="ltab-in" type="button">دخول</button><button class="chip" id="ltab-up" type="button">حساب جديد</button></div><form id="lform"><div id="lname-w" hidden><label for="lname">الاسم</label><input id="lname" class="rtl" autocomplete="name"></div><label for="lemail">البريد الإلكتروني</label><input id="lemail" type="email" required autocomplete="email"><label for="lpass">كلمة المرور</label><input id="lpass" type="password" required minlength="6" autocomplete="current-password"><button class="btn" id="lgo">دخول</button><button class="link" id="lforgot" type="button">نسيت كلمة المرور؟</button></form><button class="link" id="lback" type="button">رجوع لخيارات تسجيل الدخول</button></div></div></div>
 
-<div id="authSheet" class="sheetwrap" hidden><div class="sheetbg" id="sheetBg"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="خيارات تسجيل الدخول"><div class="handle"></div><h2>تسجيل الدخول</h2><button class="authopt" id="opt-google" type="button"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>تسجيل الدخول باستخدام جوجل</span></button><button class="authopt apple" id="opt-apple" type="button"><svg viewBox="0 0 384 512" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span>تسجيل الدخول باستخدام حساب آبل</span></button><button class="authopt" id="opt-ms" type="button"><svg viewBox="0 0 23 23" width="19" height="19" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="12" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="12" width="10" height="10" fill="#00a4ef"/><rect x="12" y="12" width="10" height="10" fill="#ffb900"/></svg><span>تسجيل الدخول باستخدام مايكروسوفت</span></button><button class="authopt email" id="opt-email" type="button"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>المتابعة بالبريد الإلكتروني</span></button></div></div>
+<div id="authSheet" class="sheetwrap" hidden><div class="sheetbg" id="sheetBg"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="خيارات تسجيل الدخول"><div class="handle"></div><h2>تسجيل الدخول</h2><button class="authopt" id="opt-google" type="button"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>تسجيل الدخول باستخدام جوجل</span></button><button class="authopt" id="opt-ms" type="button"><svg viewBox="0 0 23 23" width="19" height="19" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="12" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="12" width="10" height="10" fill="#00a4ef"/><rect x="12" y="12" width="10" height="10" fill="#ffb900"/></svg><span>تسجيل الدخول باستخدام مايكروسوفت</span></button><button class="authopt email" id="opt-email" type="button"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>المتابعة بالبريد الإلكتروني</span></button></div></div>
 <div id="authLoad" class="authload" role="status" aria-live="polite"><div class="alcard"><img src="icon-192.png" alt="SPOT"><div class="spin"></div><b>جاري تسجيل الدخول</b><span>انتظر لحظة…</span><button class="authcancel" id="authCancel" type="button">إلغاء</button></div></div><script>document.getElementById('authCancel').onclick=function(){window.__spotAuthCancelled=true;document.getElementById('authLoad').hidden=true;var l=document.getElementById('login');if(l)l.hidden=false};</script>
+<div id="twoStepGate" class="gate" hidden><div class="lcard"><img src="icon-192.png" alt="SPOT"><h1>التحقق بخطوتين</h1><p id="gateMsg">أرسلنا رمز تحقق إلى بريدك المعتمد. اكتبه خلال 60 ثانية.</p><label for="gateCode" style="display:block;text-align:start;font-size:12px;color:var(--muted);margin-top:14px">رمز التحقق</label><input id="gateCode" class="codein" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="------"><div class="countdown" id="gateCount"><div class="ringwrap"><svg class="ring" viewBox="0 0 84 84" aria-hidden="true"><circle class="ringbg" cx="42" cy="42" r="34"/><circle class="ringfg" cx="42" cy="42" r="34"/></svg><div class="ringnum">60</div></div><div class="ringtxt"><b class="ringlbl">الرمز لمرة واحدة</b><span class="ringsub">متبقي 60 ثانية</span></div></div><div class="aerr2" id="gateErr" role="alert"></div><button class="btn" id="gateGo" type="button">تحقق ودخول</button><button class="btn morebtn" id="gateResend" type="button" disabled>إرسال الرمز مجدداً</button><button class="link" id="gateCancel" type="button">إلغاء وتسجيل الخروج</button></div></div>
 <div id="adminPage" class="login" hidden><div class="ltop"><button class="tbtn" id="aBack" aria-label="رجوع"><svg class="ic"><use href="#i-chev"/></svg></button><span></span></div><div class="lcard"><div class="shield"><svg class="ic"><use href="#i-shield"/></svg></div><h1>بوابة المطوّرين</h1><p>أدخل بيانات الدخول للمتابعة</p><form id="aform" autocomplete="off"><label for="aemail">البريد الإلكتروني</label><input id="aemail" type="email" required autocomplete="username"><label for="apass">كلمة المرور</label><input id="apass" type="password" required autocomplete="current-password"><label for="apin">الرقم التعريفي السري</label><input id="apin" type="password" inputmode="numeric" required autocomplete="off"><div id="aerr" class="lerr" role="alert"></div><button class="btn" id="ago">دخول</button></form></div></div>
 <div id="glass" hidden></div>
 <dialog id="devDlg"><div class="devbox"><div class="devico"><svg class="ic"><use href="#i-door"/></svg></div><b class="ttl">المشاركة مع مطوّري التطبيقات</b><p>انضم إلى برنامج الشركاء وشارك تطبيقاتك مع فريق سبوت. اضغط «متابعة» للانتقال إلى بوابة الدخول.</p><div class="row"><button type="button" class="btn" id="devGo">متابعة</button><button type="button" class="btn ghost" value="cancel">إلغاء</button></div></div></dialog>
@@ -420,12 +452,12 @@ const TGA=[
 {id:'apprCh',t:'الموافقة التلقائية على فيديوهات القنوات',d:'عند التشغيل تظهر فيديوهات القنوات الجديدة مباشرة. عند الإيقاف تصلك للموافقة أو الرفض واحداً واحداً.',get:()=>!!appSettings.autoApproveCh,remote:'autoApproveCh'},
 {id:'apprUsr',t:'الموافقة التلقائية على فيديوهات المستخدمين',d:'عند التشغيل تظهر الفيديوهات التي يقترحها المستخدمون مباشرة بدون مراجعتك.',get:()=>!!appSettings.autoApprove,remote:'autoApprove'}];
 const tgRow=g=>'<div class="setrow tg"><div><b>'+g.t+'</b><small>'+g.d+'</small></div><label class="sw"><input type="checkbox" data-id="'+g.id+'"'+(g.get()?' checked':'')+(g.dis&&g.dis()?' disabled':'')+'><i></i></label></div>';
-function settingsHtml(){return '<h2>الإعدادات</h2><div class="guide"><div class="shl">المظهر والتأثيرات</div>'+TG.map(tgRow).join('')+(isAdmin?'<div class="shl">إعدادات فريق الدعم</div>'+TGA.map(tgRow).join(''):'')+'</div><p class="note">إعدادات المظهر تُحفظ على جهازك فقط. إعدادات فريق الدعم تُطبَّق على كل المستخدمين.</p>'}
+function settingsHtml(){return '<h2>الإعدادات</h2><div class="guide"><div class="shl">المظهر والتأثيرات</div>'+TG.map(tgRow).join('')+(isAdmin?'<div class="shl">إعدادات فريق الدعم</div>'+TGA.map(tgRow).join(''):'')+'</div><p class="note">إعدادات المظهر تُحفظ على جهازك فقط. إعدادات فريق الدعم تُطبَّق على كل المستخدمين.</p><div class="row"><button class="btn ghost" onclick="setView(\'account\')">حسابي</button><button class="btn ghost" onclick="setView(\'help\')">كيف أضيف بثاً؟</button></div>'}
 function wireSettings(){const all=[...TG,...(isAdmin?TGA:[])],q=g=>document.querySelector('.setrow input[data-id="'+g.id+'"]');
 const sync=()=>all.forEach(g=>{const i=q(g);if(i){i.checked=!!g.get();i.disabled=!!(g.dis&&g.dis())}});
 all.forEach(g=>{const i=q(g);if(!i)return;i.onchange=()=>{const v=i.checked;if(g.remote){const old=appSettings[g.remote];appSettings={...appSettings,[g.remote]:v};db.collection('settings').doc('app').set({[g.remote]:v},{merge:true}).then(()=>toast(v?'تم التفعيل ✓':'تم الإيقاف')).catch(()=>{appSettings={...appSettings,[g.remote]:old};i.checked=!v;toast('تعذّر الحفظ')})}else{g.set(v);try{localStorage.setItem('spot.settings',JSON.stringify(SET))}catch(e){}applySettings()}sync()}});sync()}
 const EMPTY='<div class="empty"><img src="icon-512.png" alt="SPOT"><span>اختر بثاً من القائمة لبدء المشاهدة</span></div>';
-const NAV=[['home','الرئيسية','home'],['streams','جميع البثوث','tv'],['replays','الإعادات','film'],['videos','الفيديوهات','video'],['fixtures','المباريات','calendar'],['results','النتائج','trophy'],['games','جميع المباريات','grid'],['favorites','المفضلة','star'],['tracked','المتابعة','eye'],['mine','قائمتي الخاصة','user'],['fam','بثوث العائلة','users'],['settings','الإعدادات','gear'],['help','كيف أضيف بثاً؟','help']];
+const NAV=[['home','الرئيسية','home'],['streams','البثوث','tv'],['videos','الفيديوهات','video'],['fixtures','المباريات','calendar'],['favorites','المفضلة','star'],['mine','قائمتي','grid'],['account','حسابي','user'],['settings','الإعدادات','gear']];
 const LEAGUES=[[4668,'الدوري السعودي'],[4328,'الدوري الإنجليزي'],[4335,'الدوري الإسباني'],[4332,'الدوري الإيطالي'],[4331,'الدوري الألماني'],[4334,'الدوري الفرنسي'],[4480,'دوري أبطال أوروبا'],[4481,'الدوري الأوروبي']];
 const API='https://www.thesportsdb.com/api/v1/json/123/';
 let auth,db,user=null,items=[],publicItems=[],cloud=[],prefs={favorites:[],tracked:[]},family=null,familyPrefs={},view='home',builtView=null,current=null,hls=null,unsub=null,q='',lg='all',evLg=0;
@@ -444,15 +476,16 @@ const safe=async f=>{try{await f()}catch(e){console.error(e);toast('تعذّر �
 function buildDrawer(){const d=$('#drawer');d.innerHTML='<div class="dr-head"><img src="icon-192.png" alt=""><div><b>سبوت</b><em>SPOT</em><small id="drUser">زائر</small></div></div><div class="dr-label">الأقسام</div><nav class="dr-nav" id="drNav"></nav><div class="dr-label">الحساب</div><nav class="dr-nav" id="drAcc"></nav><div class="dr-foot">SPOT · مشغّل المباريات المباشرة</div>';let i=0;
 NAV.forEach(([k,t,ico])=>{const b=document.createElement('button');b.className='dr-item';b.dataset.v=k;b.style.setProperty('--i',i++);b.innerHTML='<span class="ico">'+ic(ico)+'</span><span class="lbl">'+t+'</span><span class="cnt" id="cnt-'+k+'"></span>';b.onclick=()=>setView(k);$('#drNav').appendChild(b)});
 [['family','العائلة','users',()=>{closeDrawer();setTimeout(()=>{$('#familyDlg').showModal();familyUI()},350)}],['contact','أبلغ عن خطأ أو اقتراح','send',()=>{closeDrawer();setTimeout(openContact,350)}],['inbox','الرسائل','mail',()=>setView('inbox')],['logout','تسجيل الخروج','logout',leaveApp]].forEach(([k,t,ico,fn])=>{const b=document.createElement('button');b.className='dr-item';b.id='dr-'+k;b.style.setProperty('--i',i++);b.hidden=true;b.innerHTML='<span class="ico">'+ic(ico)+'</span><span class="lbl">'+t+'</span>'+(k==='inbox'?'<span class="cnt" id="cnt-inbox"></span>':'');if(k==='inbox')b.dataset.v='inbox';b.onclick=fn;$('#drAcc').appendChild(b)})}
-function updateDrawer(){const fav=sharedSet('favorites'),tr=sharedSet('tracked');$$('.dr-item[data-v]').forEach(b=>b.classList.toggle('active',b.dataset.v===view));const set=(k,n)=>{const e=$('#cnt-'+k);if(e)e.textContent=n?n:''};set('streams',items.length);set('favorites',fav.size);set('tracked',tr.size);$('#drUser').textContent=(user?(user.displayName||user.email):'زائر');$('#dr-family').hidden=!user;$('#dr-logout').hidden=!user;$('#dr-contact').hidden=false;$('#dr-inbox').hidden=!isAdmin;set('inbox',inbox.length);set('replays',items.filter(isEnded).length);set('videos',isAdmin&&videosAll.some(v=>v.status==='pending')?videosAll.filter(v=>v.status==='pending').length:videosAll.filter(v=>v.status==='approved').length);const fb=document.querySelector('.dr-item[data-v="fam"]');if(fb)fb.hidden=!family}
+function updateDrawer(){const fav=sharedSet('favorites'),tr=sharedSet('tracked');const navKey={replays:'streams',results:'fixtures',games:'fixtures',tracked:'favorites',fam:'mine',help:'settings'}[view]||view;$$('.dr-item[data-v]').forEach(b=>b.classList.toggle('active',b.dataset.v===navKey));const set=(k,n)=>{const e=$('#cnt-'+k);if(e)e.textContent=n?n:''};set('streams',items.length);set('favorites',fav.size+tr.size);$('#drUser').textContent=(user?(user.displayName||user.email):'زائر');$('#dr-family').hidden=!user;$('#dr-logout').hidden=!user;$('#dr-contact').hidden=false;$('#dr-inbox').hidden=!isAdmin;set('inbox',inbox.length);set('replays',items.filter(isEnded).length);set('videos',isAdmin&&videosAll.some(v=>v.status==='pending')?videosAll.filter(v=>v.status==='pending').length:videosAll.filter(v=>v.status==='approved').length);}
 function openDrawer(){$('#drawer').classList.add('on');$('#scrim').classList.add('on');$('#menuBtn').classList.add('open');$('#menuBtn').setAttribute('aria-expanded','true')}
 function closeDrawer(){$('#drawer').classList.remove('on');$('#scrim').classList.remove('on');$('#menuBtn').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded','false')}
 $('#menuBtn').onclick=()=>$('#drawer').classList.contains('on')?closeDrawer():openDrawer();
-$('#scrim').onclick=closeDrawer;$('#profile').onclick=openDrawer;
+$('#scrim').onclick=closeDrawer;$('#profile').onclick=()=>setView('account');
 addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
 let tx=null;$('#drawer').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});$('#drawer').addEventListener('touchend',e=>{if(tx!==null&&e.changedTouches[0].clientX-tx>70)closeDrawer();tx=null});
 
 /* ---------- views ---------- */
+const subTabs=items=>'<div class="chips subtabs">'+items.map(([k,t])=>'<button type="button" class="chip'+(view===k?' active':'')+'" onclick="setView(\''+k+'\')">'+t+'</button>').join('')+'</div>';
 function setView(v){closeDrawer();if(v===view&&builtView)return;view=v;updateDrawer();togglePlayer();const old=main.firstElementChild;scrollTo({top:0,behavior:'smooth'});if(old){old.classList.add('out');setTimeout(render,250)}else render()}
 window.setView=setView;
 function togglePlayer(){$('#player').classList.toggle('min',!current&&!['home','streams','replays','videos','favorites','tracked','mine','fam'].includes(view))}
@@ -469,13 +502,13 @@ const helpHtml=()=>'<h2>كيف أضيف بثاً؟</h2><div class="guide">'+[
 ].map((s,i)=>'<div class="gstep"><b>'+(i+1)+'</b><div><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div></div>').join('')+'</div><p class="note">سبوت مشغّل فقط ولا يوفّر قنوات أو بثوثاً. أضف روابط تملك حق مشاهدتها وبثها.</p>';
 function buildView(){seen.clear();const add='<div class="addbar"><button class="btn big" onclick="openAdd()">'+ic('plus')+(isAdmin?' إضافة بث':' إضافة لقائمتي')+'</button></div>';let h='';
 if(view==='home')h=add+'<h2>آخر البثوث</h2><div class="list" id="list"></div><h2 id="rh">أحدث الإعادات</h2><div class="list" id="rlist"></div><h2>مباريات قادمة</h2><div class="list" id="evlist"></div><div style="text-align:center;margin-top:14px"><button class="btn ghost" onclick="setView(\'fixtures\')">عرض كل المباريات القادمة</button></div>';
-else if(view==='streams')h=add+'<h2>جميع البثوث <span class="cntb" id="sc"></span></h2><input id="q" class="rtl search" placeholder="ابحث عن مباراة أو بطولة…" value="'+esc(q)+'"><div class="chips" id="chips"></div><div class="list" id="list"></div>';
-else if(view==='fixtures'||view==='results')h='<h2>'+(view==='fixtures'?'المباريات القادمة':'نتائج المباريات')+'</h2><div class="list" id="glist"></div><div class="chips" id="lgChips"></div><div class="list" id="evlist"></div><p class="note">المصدر: TheSportsDB (مجاني). قد يتأخر تحديث بعض النتائج، ويظهر آخر 15 حدثاً لكل دوري. اضغط على أي مباراة لعرض التفاصيل.</p>';
-else if(view==='favorites')h='<h2>المباريات المفضلة</h2><div class="list" id="list"></div>';
-else if(view==='tracked')h='<h2>ما تتابعه</h2><div class="list" id="list"></div>';
-else if(view==='mine')h='<div class="addbar"><button class="btn big" onclick="openAdd(\'private\')">'+ic('plus')+' إضافة لقائمتي</button></div><h2>قائمتي الخاصة <span class="cntb" id="mc"></span></h2><p class="note" style="margin-top:0">بثوثك هنا لا يراها أحد غيرك.</p><div class="list" id="list"></div>';else if(view==='fam')h='<h2>بثوث العائلة <span class="cntb" id="fc"></span></h2>'+(canFam()?'<div class="addbar"><button class="btn big" onclick="openAdd(\'family\')">'+ic('plus')+' إضافة للعائلة</button></div>':'')+'<p class="note" style="margin-top:0">يراها أفراد عائلتك فقط، ويضيفها المالك والمشرفون.</p><div class="list" id="list"></div>';else if(view==='settings')h=settingsHtml();else if(view==='replays')h='<h2>الإعادات <span class="cntb" id="rc"></span></h2><p class="note" style="margin-top:0">تنتقل البثوث إلى هنا تلقائياً بعد انتهائها، وتبقى متاحة للمشاهدة في أي وقت.</p><div class="list" id="list"></div>';else if(view==='videos')h='<div class="chips" id="vtabs"><button type="button" class="chip'+(vtab==='videos'?' active':'')+'" data-t="videos">الفيديوهات</button><button type="button" class="chip'+(vtab==='channels'?' active':'')+'" data-t="channels">القنوات</button></div><div id="vsec"'+(vtab==='videos'?'':' hidden')+'><div class="addbar"><button class="btn big" onclick="openVideo()">'+ic('plus')+' إضافة فيديو</button></div><div id="pendBox" hidden><h2>بانتظار موافقتك <span class="cntb" id="pc"></span></h2><div class="vgrid" id="pend"></div></div><h2>الفيديوهات <span class="cntb" id="vc2"></span></h2><div class="vgrid" id="vlist"></div><div id="rejBox" hidden><h2>المرفوضة <span class="cntb" id="rjc"></span></h2><div class="vgrid" id="rej"></div></div></div><div id="csec"'+(vtab==='channels'?'':' hidden')+'>'+(isAdmin?'<div class="addbar"><button class="btn big" onclick="openChannel()">'+ic('plus')+' إضافة قناة</button></div>':'')+'<h2>القنوات <span class="cntb" id="vc"></span></h2><p class="note" style="margin-top:0">يمكن استيراد فيديوهات القناة واحداً واحداً، ولكل فيديو مدة بقاء.</p><div class="list" id="chlist"></div></div>';else if(view==='games')h=(isAdmin?'<div class="addbar"><button class="btn big" onclick="openGame()">'+ic('plus')+' إضافة مباراة</button></div>':'')+'<h2>جميع المباريات <span class="cntb" id="gc"></span></h2><input id="gq" class="rtl search" placeholder="ابحث باسم الفريق أو البطولة…" value="'+esc(gq)+'"><div class="chips" id="gchips"></div><div class="list" id="gamesList"></div>';else if(view==='inbox')h='<h2>الرسائل <span class="cntb" id="ic"></span></h2><div class="list" id="ibox"></div>';else h=helpHtml();
+else if(view==='streams')h=subTabs([['streams','البثوث'],['replays','الإعادات']])+add+'<h2>جميع البثوث <span class="cntb" id="sc"></span></h2><input id="q" class="rtl search" placeholder="ابحث عن مباراة أو بطولة…" value="'+esc(q)+'"><div class="chips" id="chips"></div><div class="list" id="list"></div>';
+else if(view==='fixtures'||view==='results')h=subTabs([['fixtures','قادمة'],['results','النتائج'],['games','جميع المباريات']])+'<h2>'+(view==='fixtures'?'المباريات القادمة':'نتائج المباريات')+'</h2><div class="list" id="glist"></div><div class="chips" id="lgChips"></div><div class="list" id="evlist"></div><p class="note">المصدر: TheSportsDB (مجاني). قد يتأخر تحديث بعض النتائج، ويظهر آخر 15 حدثاً لكل دوري. اضغط على أي مباراة لعرض التفاصيل.</p>';
+else if(view==='favorites')h=subTabs([['favorites','المفضلة'],['tracked','أتابعها']])+'<h2>المباريات المفضلة</h2><div class="list" id="list"></div>';
+else if(view==='tracked')h=subTabs([['favorites','المفضلة'],['tracked','أتابعها']])+'<h2>ما تتابعه</h2><div class="list" id="list"></div>';
+else if(view==='mine')h=(family?subTabs([['mine','قائمتي الخاصة'],['fam','بثوث العائلة']]):'')+'<div class="addbar"><button class="btn big" onclick="openAdd(\'private\')">'+ic('plus')+' إضافة لقائمتي</button></div><h2>قائمتي الخاصة <span class="cntb" id="mc"></span></h2><p class="note" style="margin-top:0">بثوثك هنا لا يراها أحد غيرك.</p><div class="list" id="list"></div>';else if(view==='fam')h=subTabs([['mine','قائمتي الخاصة'],['fam','بثوث العائلة']])+'<h2>بثوث العائلة <span class="cntb" id="fc"></span></h2>'+(canFam()?'<div class="addbar"><button class="btn big" onclick="openAdd(\'family\')">'+ic('plus')+' إضافة للعائلة</button></div>':'')+'<p class="note" style="margin-top:0">يراها أفراد عائلتك فقط، ويضيفها المالك والمشرفون.</p><div class="list" id="list"></div>';else if(view==='settings')h=settingsHtml();else if(view==='replays')h=subTabs([['streams','البثوث'],['replays','الإعادات']])+'<h2>الإعادات <span class="cntb" id="rc"></span></h2><p class="note" style="margin-top:0">تنتقل البثوث إلى هنا تلقائياً بعد انتهائها، وتبقى متاحة للمشاهدة في أي وقت.</p><div class="list" id="list"></div>';else if(view==='videos')h='<div class="chips" id="vtabs"><button type="button" class="chip'+(vtab==='videos'?' active':'')+'" data-t="videos">الفيديوهات</button><button type="button" class="chip'+(vtab==='channels'?' active':'')+'" data-t="channels">القنوات</button></div><div id="vsec"'+(vtab==='videos'?'':' hidden')+'><div class="addbar"><button class="btn big" onclick="openVideo()">'+ic('plus')+' إضافة فيديو</button></div><div id="pendBox" hidden><h2>بانتظار موافقتك <span class="cntb" id="pc"></span></h2><div class="vgrid" id="pend"></div></div><h2>الفيديوهات <span class="cntb" id="vc2"></span></h2><div class="vgrid" id="vlist"></div><div id="rejBox" hidden><h2>المرفوضة <span class="cntb" id="rjc"></span></h2><div class="vgrid" id="rej"></div></div></div><div id="csec"'+(vtab==='channels'?'':' hidden')+'>'+(isAdmin?'<div class="addbar"><button class="btn big" onclick="openChannel()">'+ic('plus')+' إضافة قناة</button></div>':'')+'<h2>القنوات <span class="cntb" id="vc"></span></h2><p class="note" style="margin-top:0">يمكن استيراد فيديوهات القناة واحداً واحداً، ولكل فيديو مدة بقاء.</p><div class="list" id="chlist"></div></div>';else if(view==='games')h=subTabs([['fixtures','قادمة'],['results','النتائج'],['games','جميع المباريات']])+(isAdmin?'<div class="addbar"><button class="btn big" onclick="openGame()">'+ic('plus')+' إضافة مباراة</button></div>':'')+'<h2>جميع المباريات <span class="cntb" id="gc"></span></h2><input id="gq" class="rtl search" placeholder="ابحث باسم الفريق أو البطولة…" value="'+esc(gq)+'"><div class="chips" id="gchips"></div><div class="list" id="gamesList"></div>';else if(view==='account')h=accountHtml();else if(view==='inbox')h='<h2>الرسائل <span class="cntb" id="ic"></span></h2><div class="list" id="ibox"></div>';else h=helpHtml();
 main.innerHTML='<section class="page">'+h+'</section>';
-if(view==='settings')wireSettings();if(view==='videos')$$('#vtabs .chip').forEach(b=>b.onclick=()=>{vtab=b.dataset.t;$$('#vtabs .chip').forEach(x=>x.classList.toggle('active',x===b));$('#vsec').hidden=vtab!=='videos';$('#csec').hidden=vtab!=='channels'});const gqi=$('#gq');if(gqi)gqi.oninput=e=>{gq=e.target.value;fillExtra()};const qi=$('#q');if(qi)qi.oninput=e=>{q=e.target.value;fillView()};
+if(view==='settings')wireSettings();if(view==='account')wireAccount();if(view==='videos')$$('#vtabs .chip').forEach(b=>b.onclick=()=>{vtab=b.dataset.t;$$('#vtabs .chip').forEach(x=>x.classList.toggle('active',x===b));$('#vsec').hidden=vtab!=='videos';$('#csec').hidden=vtab!=='channels'});const gqi=$('#gq');if(gqi)gqi.oninput=e=>{gq=e.target.value;fillExtra()};const qi=$('#q');if(qi)qi.oninput=e=>{q=e.target.value;fillView()};
 if(view==='fixtures'||view==='results'){const c=$('#lgChips');[[0,'الكل'],...LEAGUES].forEach(([id,n])=>{const b=document.createElement('button');b.className='chip'+(id===evLg?' active':'');b.textContent=n;b.onclick=()=>{evLg=id;$$('#lgChips .chip').forEach(x=>x.classList.toggle('active',x===b));showEvents(view==='fixtures'?'next':'past',evLg,$('#evlist'))};c.appendChild(b)});showEvents(view==='fixtures'?'next':'past',evLg,$('#evlist'))}
 if(view==='home')showEvents('next',0,$('#evlist'),8);
 fillView()}
@@ -565,7 +598,7 @@ async function createFamily(){const name=$('#newFamilyName').value.trim()||'عا
 async function joinFamily(){const code=$('#joinCode').value.trim().toUpperCase(),inv=await db.collection('familyInvites').doc(code).get();if(!inv.exists){toast('رمز الدعوة غير صحيح');return}const fid=inv.data().familyId;await db.collection('families').doc(fid).update({memberIds:firebase.firestore.FieldValue.arrayUnion(user.uid),['members.'+user.uid]:{name:user.displayName||'',email:user.email,role:'member'}});await db.collection('users').doc(user.uid).set({familyId:fid},{merge:true});await loadFamily();closeDlg($('#familyDlg'));toast('انضممت إلى العائلة')}
 async function removeMember(id){if(!family||family.ownerId!==user.uid)return;const m={...family.members};delete m[id];await db.collection('families').doc(family.id).update({members:m,memberIds:(family.memberIds||Object.keys(m)).filter(x=>x!==id)});toast('تمت إزالة العضو');await loadFamily();familyUI()}
 async function leaveFamily(){if(!family)return;if(family.ownerId===user.uid){const b=db.batch();b.delete(db.collection('families').doc(family.id));b.delete(db.collection('familyInvites').doc(family.inviteCode));await b.commit()}else{const m={...family.members};delete m[user.uid];await db.collection('families').doc(family.id).update({members:m,memberIds:(family.memberIds||Object.keys(m)).filter(x=>x!==user.uid)})}await db.collection('users').doc(user.uid).set({familyId:null},{merge:true});family=null;familyPrefs={};closeDlg($('#familyDlg'));toast('تم تحديث العائلة');startFam();if(view==='fam')setView('home');renderProfile();render()}
-async function loadFamily(){if(!user)return;const ud=await db.collection('users').doc(user.uid).get(),data=ud.data()||{};prefs={favorites:data.favorites||[],tracked:data.tracked||[],vlikes:data.vlikes||[]};family=null;familyPrefs={};if(data.familyId)try{const fd=await db.collection('families').doc(data.familyId).get();if(fd.exists){family={id:fd.id,...fd.data()};const ss=await db.collection('families').doc(fd.id).collection('memberPrefs').get();ss.forEach(x=>familyPrefs[x.id]=x.data())}}catch(e){family=null;familyPrefs={};console.warn(e)}startFam();renderProfile();render()}
+async function loadFamily(){if(!user)return;const ud=await db.collection('users').doc(user.uid).get(),data=ud.data()||{};prefs={favorites:data.favorites||[],tracked:data.tracked||[],vlikes:data.vlikes||[]};secSettings=data.twoStep||secSettings;family=null;familyPrefs={};if(data.familyId)try{const fd=await db.collection('families').doc(data.familyId).get();if(fd.exists){family={id:fd.id,...fd.data()};const ss=await db.collection('families').doc(fd.id).collection('memberPrefs').get();ss.forEach(x=>familyPrefs[x.id]=x.data())}}catch(e){family=null;familyPrefs={};console.warn(e)}startFam();renderProfile();render()}
 function renderProfile(){const p=$('#profile');p.hidden=!user;if(user)p.textContent=initials();updateDrawer()}
 
 /* ---------- admin / games / feedback ---------- */
@@ -618,9 +651,160 @@ $('#aform').onsubmit=async e=>{e.preventDefault();if(authBusy)return;authBusy=tr
 try{c=await auth.signInWithEmailAndPassword($('#aemail').value.trim(),$('#apass').value+$('#apin').value)}catch(x){console.warn('admin sign-in:',x.code);if(x.code==='auth/network-request-failed')msg='تحقق من الاتصال بالإنترنت';else if(x.code==='auth/too-many-requests')msg='محاولات كثيرة، حاول لاحقاً'}
 if(c){try{const ok=(await db.collection('admins').doc(c.user.uid).get()).exists;if(!ok){msg='الحساب صحيح لكنه غير مفعّل بعد. أرسل هذا الرقم إلى فريق الدعم: '+c.user.uid;c=null;await auth.signOut()}}catch(x){console.warn('admin check:',x);msg='تعذّر إكمال تسجيل الدخول، حاول مرة أخرى أو تواصل مع فريق الدعم';c=null;await auth.signOut().catch(()=>{})}}
 if(!c){setTimeout(()=>{adminChecking=false},500);if(att===authAttempt){authBusy=false;hideAuthLoad();er.textContent=msg}return}adminChecking=false;$('#aform').reset();await onUser(c.user)};
+
+/* ---------- account + two-step verification (email code, 60s) ---------- */
+let secSettings=null,acctPurpose=null,acctTarget='',acctTimer=null,gateTimer=null,gateBusy=false;
+const CODE_TTL=60000;
+async function hashCode(txt){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(txt));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(const c of txt)h=((h<<5)+h+c.charCodeAt(0))>>>0;return 'x'+h.toString(16)}}
+function newCode(){const a=new Uint32Array(1);crypto.getRandomValues(a);return String(a[0]%1000000).padStart(6,'0')}
+async function sendTwoStepCode(email,purpose){
+  const code=newCode(),salt=newCode()+newCode(),exp=Date.now()+CODE_TTL;
+  const hash=await hashCode(code+'|'+user.uid+'|'+salt);
+  await db.collection('users').doc(user.uid).set({twoStepChallenge:{hash,salt,exp,purpose,attempts:0}},{merge:true});
+  await db.collection('mail').add({to:email,uid:user.uid,createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+    message:{subject:'رمز التحقق - SPOT',
+      text:'رمز التحقق الخاص بك في سبوت هو: '+code+'\nينتهي خلال 60 ثانية. إذا لم تطلب هذا الرمز فتجاهل الرسالة.',
+      html:'<div dir="rtl" style="font-family:Tahoma,sans-serif"><p>رمز التحقق الخاص بك في سبوت هو:</p><p style="font-size:30px;font-weight:bold;letter-spacing:6px">'+code+'</p><p>ينتهي خلال 60 ثانية. إذا لم تطلب هذا الرمز فتجاهل الرسالة.</p></div>'}});
+  return exp}
+async function verifyTwoStepCode(code,purpose){
+  const ref=db.collection('users').doc(user.uid),snap=await ref.get(),ch=(snap.data()||{}).twoStepChallenge;
+  if(!ch||ch.purpose!==purpose)return{ok:false,msg:'اطلب رمزاً جديداً'};
+  if(Date.now()>ch.exp)return{ok:false,msg:'انتهت صلاحية الرمز، اطلب رمزاً جديداً'};
+  if((ch.attempts||0)>=5)return{ok:false,msg:'محاولات كثيرة، اطلب رمزاً جديداً'};
+  const hash=await hashCode(String(code).trim()+'|'+user.uid+'|'+ch.salt);
+  if(hash!==ch.hash){await ref.set({twoStepChallenge:{...ch,attempts:(ch.attempts||0)+1}},{merge:true});return{ok:false,msg:'الرمز غير صحيح'}}
+  await ref.set({twoStepChallenge:null},{merge:true});return{ok:true}}
+function startCountdown(el,exp,onExpire){
+  const C=213.63,fg=el.querySelector('.ringfg'),num=el.querySelector('.ringnum'),
+        lbl=el.querySelector('.ringlbl'),sub=el.querySelector('.ringsub');
+  const tick=()=>{const ms=exp-Date.now(),left=Math.max(0,Math.ceil(ms/1000));
+    if(fg)fg.style.strokeDashoffset=(C*(1-Math.max(0,ms)/CODE_TTL)).toFixed(1);
+    if(num)num.textContent=left;
+    if(lbl)lbl.textContent=left>0?'الرمز لمرة واحدة':'انتهت صلاحية الرمز';
+    if(sub)sub.textContent=left>0?'متبقي '+left+' ثانية':'اضغط «إرسال الرمز مجدداً»';
+    el.classList.toggle('expired',left<=0);
+    if(left<=0){clearInterval(el._t);if(onExpire)onExpire()}};
+  clearInterval(el._t);tick();el._t=setInterval(tick,100);return el._t}
+const hasPassword=()=>!!user&&user.providerData.some(p=>p.providerId==='password');
+function accountHtml(){
+  if(!user)return '<h2>حسابي</h2><p class="note">سجّل الدخول أولاً.</p>';
+  const sec=secSettings||{},approved=sec.email||user.email||'',on=!!sec.enabled,hp=hasPassword();
+  return '<h2>حسابي</h2><div class="acct">'
+  +'<div class="acard"><h3>بيانات الحساب</h3>'
+  +'<label for="acct-name">الاسم</label><input id="acct-name" class="rtl" value="'+esc(user.displayName||'')+'">'
+  +'<label>بريد تسجيل الدخول</label><input value="'+esc(user.email||'')+'" readonly dir="ltr">'
+  +'<button class="btn" id="acct-save-name" type="button">حفظ الاسم</button></div>'
+  +'<div class="acard"><h3>البريد المعتمد للتحقق</h3>'
+  +'<p>هذا البريد تُرسل إليه رموز التحقق بخطوتين. تأكد أنك تقدر تفتحه دائماً.</p>'
+  +'<label for="acct-email">البريد المعتمد</label><input id="acct-email" type="email" dir="ltr" value="'+esc(approved)+'">'
+  +'<button class="btn" id="acct-save-email" type="button">حفظ البريد المعتمد</button></div>'
+  +'<div class="acard"><h3>كلمة المرور</h3>'
+  +(hp?'<p>غيّر كلمة مرورك في أي وقت.</p><label for="acct-cur">كلمة المرور الحالية</label><input id="acct-cur" type="password" autocomplete="current-password">'
+      :'<p>حسابك يدخل بجوجل أو مايكروسوفت. عيّن كلمة مرور عشان تقدر تدخل بالبريد أيضاً، وتغيّرها في أي وقت.</p>')
+  +'<label for="acct-new">كلمة المرور الجديدة</label><input id="acct-new" type="password" autocomplete="new-password" minlength="6">'
+  +'<label for="acct-new2">تأكيد كلمة المرور الجديدة</label><input id="acct-new2" type="password" autocomplete="new-password" minlength="6">'
+  +'<button class="btn" id="acct-pass" type="button">'+(hp?'تغيير كلمة المرور':'تعيين كلمة المرور')+'</button></div>'
+  +'<div class="acard"><h3>التحقق بخطوتين</h3>'
+  +'<p>عند تفعيله، بعد تسجيل الدخول يُرسل رمز تحقق إلى بريدك المعتمد، وتكتبه خلال <b>60 ثانية</b> للدخول مباشرة.</p>'
+  +'<span class="astat '+(on?'on':'off')+'">'+(on?'مفعّل':'غير مفعّل')+'</span>'
+  +'<button class="btn" id="acct-2fa" type="button">'+(on?'إيقاف التحقق بخطوتين':'تفعيل التحقق بخطوتين')+'</button>'
+  +'<div id="acct-codebox" hidden><label for="acct-code">رمز التحقق المرسل إلى بريدك</label>'
+  +'<input id="acct-code" class="codein" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="------">'
+  +'<div class="countdown" id="acct-count"><div class="ringwrap"><svg class="ring" viewBox="0 0 84 84" aria-hidden="true"><circle class="ringbg" cx="42" cy="42" r="34"/><circle class="ringfg" cx="42" cy="42" r="34"/></svg><div class="ringnum">60</div></div><div class="ringtxt"><b class="ringlbl">الرمز لمرة واحدة</b><span class="ringsub">متبقي 60 ثانية</span></div></div><div class="aerr2" id="acct-err" role="alert"></div>'
+  +'<button class="btn" id="acct-verify" type="button">تحقق</button>'
+  +'<button class="btn morebtn" id="acct-resend" type="button" disabled>إرسال الرمز مجدداً</button>'
+  +'<button class="link" id="acct-code-cancel" type="button">إلغاء</button></div></div>'
+  +'</div>'}
+function acctErr(m){const e=$('#acct-err');if(e)e.textContent=m||''}
+async function acctSendCode(purpose,email){
+  acctPurpose=purpose;acctTarget=email;
+  const box=$('#acct-codebox');box.hidden=false;$('#acct-code').value='';acctErr('');
+  $('#acct-resend').disabled=true;
+  try{const exp=await sendTwoStepCode(email,purpose);
+    toast('أُرسل رمز التحقق إلى '+email);
+    startCountdown($('#acct-count'),exp,()=>{$('#acct-resend').disabled=false});
+    setTimeout(()=>$('#acct-code').focus(),60)}
+  catch(e){console.error(e);acctErr('تعذّر إرسال الرمز، حاول مرة أخرى');$('#acct-resend').disabled=false}}
+async function acctVerify(){
+  const code=$('#acct-code').value.trim();if(code.length!==6||!acctPurpose)return;
+  acctErr('');
+  try{const r=await verifyTwoStepCode(code,acctPurpose);
+    if(!r.ok){acctErr(r.msg);return}
+    const ref=db.collection('users').doc(user.uid);
+    if(acctPurpose==='enable'){secSettings={enabled:true,email:acctTarget};await ref.set({twoStep:secSettings},{merge:true});toast('تم تفعيل التحقق بخطوتين ✓')}
+    else if(acctPurpose==='disable'){secSettings={enabled:false,email:(secSettings||{}).email||acctTarget};await ref.set({twoStep:secSettings},{merge:true});toast('تم إيقاف التحقق بخطوتين')}
+    else if(acctPurpose==='email-change'){secSettings={enabled:!!(secSettings||{}).enabled,email:acctTarget};await ref.set({twoStep:secSettings},{merge:true});toast('تم حفظ البريد المعتمد ✓')}
+    acctPurpose=null;builtView=null;render()}
+  catch(e){console.error(e);acctErr('تعذّر التحقق، حاول مرة أخرى')}}
+function wireAccount(){
+  if(!user)return;
+  $('#acct-save-name').onclick=async()=>{const n=$('#acct-name').value.trim();
+    try{await user.updateProfile({displayName:n});await db.collection('users').doc(user.uid).set({name:n},{merge:true});renderProfile();toast('تم حفظ الاسم ✓')}
+    catch(e){toast('تعذّر حفظ الاسم')}};
+  $('#acct-save-email').onclick=async()=>{const em=$('#acct-email').value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){toast('اكتب بريداً صحيحاً');return}
+    if(secSettings&&secSettings.enabled&&em!==secSettings.email){acctSendCode('email-change',em);return}
+    secSettings={enabled:!!(secSettings||{}).enabled,email:em};
+    try{await db.collection('users').doc(user.uid).set({twoStep:secSettings},{merge:true});toast('تم حفظ البريد المعتمد ✓')}
+    catch(e){toast('تعذّر الحفظ، حاول مرة أخرى')}};
+  $('#acct-pass').onclick=async()=>{
+    const nw=$('#acct-new').value,nw2=$('#acct-new2').value;
+    if(nw.length<6){toast('كلمة المرور 6 أحرف على الأقل');return}
+    if(nw!==nw2){toast('كلمتا المرور غير متطابقتين');return}
+    try{
+      if(hasPassword()){
+        const cred=firebase.auth.EmailAuthProvider.credential(user.email,$('#acct-cur').value);
+        await user.reauthenticateWithCredential(cred);await user.updatePassword(nw);
+        toast('تم تغيير كلمة المرور ✓')}
+      else{
+        const em=($('#acct-email').value.trim()||user.email);
+        const cred=firebase.auth.EmailAuthProvider.credential(em,nw);
+        await user.linkWithCredential(cred);toast('تم تعيين كلمة المرور ✓');builtView=null;render()}}
+    catch(e){console.error(e);
+      toast(e.code==='auth/wrong-password'||e.code==='auth/invalid-credential'?'كلمة المرور الحالية غير صحيحة'
+        :e.code==='auth/requires-recent-login'?'سجّل خروجك وادخل من جديد ثم حاول'
+        :e.code==='auth/email-already-in-use'||e.code==='auth/credential-already-in-use'?'هذا البريد مستخدم في حساب آخر'
+        :'تعذّرت العملية، حاول مرة أخرى')}};
+  $('#acct-2fa').onclick=()=>{
+    const em=($('#acct-email').value.trim()||(secSettings||{}).email||user.email||'');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){toast('اكتب البريد المعتمد أولاً واحفظه');return}
+    acctSendCode(secSettings&&secSettings.enabled?'disable':'enable',em)};
+  $('#acct-verify').onclick=acctVerify;
+  $('#acct-code').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'');if(e.target.value.length===6)acctVerify()});
+  $('#acct-resend').onclick=()=>{if(acctPurpose)acctSendCode(acctPurpose,acctTarget)};
+  $('#acct-code-cancel').onclick=()=>{acctPurpose=null;$('#acct-codebox').hidden=true;clearInterval($('#acct-count')._t)}}
+async function enterApp(u){
+  builtView=null;hideLogin();startSubs();await loadFamily();loadPublic();
+  await new Promise(r=>setTimeout(r,600));hideAuthLoad();authBusy=false}
+function gateErr(m){$('#gateErr').textContent=m||''}
+async function gateSend(){
+  const em=(secSettings||{}).email||user.email;
+  $('#gateMsg').textContent='أرسلنا رمز تحقق إلى '+em+'. اكتبه خلال 60 ثانية.';
+  $('#gateCode').value='';gateErr('');$('#gateResend').disabled=true;
+  try{const exp=await sendTwoStepCode(em,'login');
+    startCountdown($('#gateCount'),exp,()=>{$('#gateResend').disabled=false});
+    setTimeout(()=>$('#gateCode').focus(),60)}
+  catch(e){console.error(e);gateErr('تعذّر إرسال الرمز، اضغط إرسال الرمز مجدداً');$('#gateResend').disabled=false}}
+async function gateVerify(){
+  const code=$('#gateCode').value.trim();if(code.length!==6||gateBusy)return;
+  gateBusy=true;gateErr('');
+  try{const r=await verifyTwoStepCode(code,'login');
+    if(!r.ok){gateErr(r.msg);gateBusy=false;return}
+    try{sessionStorage.setItem('spot2fa',user.uid)}catch(e){}
+    clearInterval($('#gateCount')._t);$('#twoStepGate').hidden=true;gateBusy=false;
+    showAuthLoad();await enterApp(user)}
+  catch(e){console.error(e);gateErr('تعذّر التحقق، حاول مرة أخرى');gateBusy=false}}
+$('#gateGo').onclick=gateVerify;
+$('#gateCode').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'');if(e.target.value.length===6)gateVerify()});
+$('#gateResend').onclick=gateSend;
+$('#gateCancel').onclick=async()=>{clearInterval($('#gateCount')._t);$('#twoStepGate').hidden=true;authBusy=false;await auth.signOut().catch(()=>{})};
+
 async function onUser(u){if(u&&authCancelled){authCancelled=false;user=null;authBusy=false;hideAuthLoad();showLogin();try{await auth.signOut()}catch(e){}renderProfile();render();return}user=u;if(!u){stopSubs();isAdmin=false;authBusy=false;authCancelled=false;if(unsub){unsub();unsub=null}stopPlayer();current=null;togglePlayer();family=null;familyPrefs={};prefs={favorites:[],tracked:[]};cloud=[];rebuildItems();showLogin();hideAuthLoad();renderProfile();render();return}
 showAuthLoad();isAdmin=false;try{isAdmin=(await db.collection('admins').doc(u.uid).get()).exists}catch(e){}
-builtView=null;hideLogin();startSubs();await loadFamily();loadPublic();await new Promise(r=>setTimeout(r,600));hideAuthLoad();authBusy=false}
+try{const ud=await db.collection('users').doc(u.uid).get();secSettings=(ud.data()||{}).twoStep||null}catch(e){secSettings=null}
+let verified=false;try{verified=sessionStorage.getItem('spot2fa')===u.uid}catch(e){}
+if(secSettings&&secSettings.enabled&&!verified){hideAuthLoad();authBusy=false;$('#twoStepGate').hidden=false;gateSend();return}
+await enterApp(u)}
 
 /* ---------- replays + auto-updating channels ---------- */
 function isEnded(it){return !!(it.endsAt&&it.endsAt<=Date.now())}
@@ -728,7 +912,7 @@ function hideAuthLoad(){$('#authLoad').hidden=true}
 $('#authCancel').onclick=()=>{authAttempt++;authCancelled=true;window.__spotAuthCancelled=true;authBusy=false;hideAuthLoad();showLogin()};
 function showLogin(){const o=$('#login'),a=$('#adminPage');a.hidden=true;a.classList.remove('out');o.classList.remove('out');o.hidden=false;const sh=$('#authSheet');if(sh){sh.hidden=true;sh.classList.remove('closing')}const lm=$('#lmain'),ep=$('#lemailpane');if(lm&&ep){lm.hidden=false;ep.hidden=true}}
 function hideLogin(){['#login','#adminPage'].forEach(q=>{const o=$(q);if(o.hidden)return;o.classList.add('out');setTimeout(()=>{if(o.classList.contains('out'))o.hidden=true},620)})}
-function leaveApp(){closeDrawer();const a=$('#app');a.classList.add('leaving');setTimeout(()=>auth.signOut().finally(()=>a.classList.remove('leaving')),440)}
+function leaveApp(){try{sessionStorage.removeItem('spot2fa')}catch(e){}closeDrawer();const a=$('#app');a.classList.add('leaving');setTimeout(()=>auth.signOut().finally(()=>a.classList.remove('leaving')),440)}
 function authUI(){if(!FB){hideAuthLoad();renderProfile();loadPublic();return}if(window.__spotAuthCancelled){authCancelled=true;hideAuthLoad();showLogin()}else{showAuthLoad();showLogin()}firebase.initializeApp(SPOT_FIREBASE);auth=firebase.auth();db=firebase.firestore();let mode='in';
 const ERR={'auth/invalid-credential':'البريد أو كلمة المرور غير صحيحة','auth/invalid-email':'البريد الإلكتروني غير صالح','auth/email-already-in-use':'هذا البريد مسجّل مسبقاً','auth/weak-password':'كلمة المرور ضعيفة (6 أحرف على الأقل)','auth/too-many-requests':'محاولات كثيرة، حاول لاحقاً','auth/network-request-failed':'تحقق من الاتصال بالإنترنت','auth/unauthorized-domain':'تعذّر تسجيل الدخول من هذا الرابط، تواصل مع فريق الدعم','auth/missing-email':'اكتب بريدك أولاً','auth/user-not-found':'لا يوجد حساب بهذا البريد','auth/operation-not-allowed':'طريقة تسجيل الدخول هذه غير متاحة حالياً، جرّب طريقة أخرى أو تواصل مع فريق الدعم','auth/missing-password':'اكتب كلمة المرور','auth/popup-blocked':'المتصفح منع نافذة تسجيل الدخول، جرّب مرة أخرى','auth/account-exists-with-different-credential':'هذا البريد مسجّل بطريقة دخول أخرى','auth/web-storage-unsupported':'المتصفح يمنع التخزين المطلوب لتسجيل الدخول'};
 const err=x=>$('#lerr').textContent=ERR[x.code]||'حدث خطأ، حاول مرة أخرى';
@@ -743,14 +927,12 @@ $('#opt-email').onclick=()=>{closeSheet();$('#lmain').hidden=true;$('#lemailpane
 $('#lback').onclick=()=>{$('#lemailpane').hidden=true;$('#lmain').hidden=false;$('#lerr').textContent=''};
 async function providerSignIn(kind){if(authBusy)return;authBusy=true;authCancelled=false;window.__spotAuthCancelled=false;const att=++authAttempt;closeSheet();showAuthLoad();$('#lerr').textContent='';
 let p;if(kind==='google'){p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'})}
-else if(kind==='apple'){p=new firebase.auth.OAuthProvider('apple.com');p.addScope('email');p.addScope('name')}
 else{p=new firebase.auth.OAuthProvider('microsoft.com');p.setCustomParameters({prompt:'select_account'})}
 try{await auth.signInWithPopup(p);if(att!==authAttempt)return;if(auth.currentUser&&user&&user.uid===auth.currentUser.uid){hideAuthLoad();authBusy=false}}
 catch(x){if(att!==authAttempt)return;if(x.code==='auth/popup-blocked'||x.code==='auth/operation-not-supported-in-this-environment'){try{await auth.signInWithRedirect(p);return}catch(y){if(att!==authAttempt)return;authBusy=false;hideAuthLoad();err(y);return}}
 authBusy=false;hideAuthLoad();showLogin();if(x.code!=='auth/popup-closed-by-user'&&x.code!=='auth/cancelled-popup-request')err(x)}}
 $('#lgoogle').onclick=()=>providerSignIn('google');
 $('#opt-google').onclick=()=>providerSignIn('google');
-$('#opt-apple').onclick=()=>providerSignIn('apple');
 $('#opt-ms').onclick=()=>providerSignIn('microsoft');
 $('#lform').onsubmit=async e=>{e.preventDefault();if(authBusy)return;authBusy=true;authCancelled=false;window.__spotAuthCancelled=false;const att=++authAttempt;showAuthLoad();$('#lerr').textContent='';
 try{if(mode==='up'){const c=await auth.createUserWithEmailAndPassword($('#lemail').value.trim(),$('#lpass').value);const n=$('#lname').value.trim();if(n){await c.user.updateProfile({displayName:n});renderProfile()}await db.collection('users').doc(c.user.uid).set({name:n,email:c.user.email,favorites:[],tracked:[],createdAt:firebase.firestore.FieldValue.serverTimestamp()})}else await auth.signInWithEmailAndPassword($('#lemail').value.trim(),$('#lpass').value)}
