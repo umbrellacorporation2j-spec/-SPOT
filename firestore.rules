@@ -17,6 +17,15 @@ service cloud.firestore {
       return exists(/databases/$(database)/documents/settings/app)
         && get(/databases/$(database)/documents/settings/app).data.get('autoApprove', false) == true;
     }
+    function counterOnly() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likeCount', 'commentCount', 'views'])
+        && request.resource.data.get('likeCount', 0) >= 0
+        && request.resource.data.get('commentCount', 0) >= 0
+        && request.resource.data.get('views', 0) >= 0
+        && math.abs(request.resource.data.get('likeCount', 0) - resource.data.get('likeCount', 0)) <= 1
+        && math.abs(request.resource.data.get('commentCount', 0) - resource.data.get('commentCount', 0)) <= 1
+        && math.abs(request.resource.data.get('views', 0) - resource.data.get('views', 0)) <= 1;
+    }
     function isFamilyMember(fid) {
       return signedIn()
         && exists(/databases/$(database)/documents/families/$(fid))
@@ -59,7 +68,19 @@ service cloud.firestore {
             || (request.resource.data.get('expiresAt', null) == null
                 && (request.resource.data.status == 'pending'
                     || (request.resource.data.status == 'approved' && autoOk()))));
-      allow update, delete: if isAdmin();
+      allow update: if isAdmin()
+        || (signedIn() && resource.data.status == 'approved' && counterOnly());
+      allow delete: if isAdmin();
+
+      match /comments/{cid} {
+        allow read: if signedIn();
+        allow create: if signedIn()
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 500
+          && request.resource.data.name is string && request.resource.data.name.size() <= 100;
+        allow delete: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      }
     }
 
     match /settings/{id} {
