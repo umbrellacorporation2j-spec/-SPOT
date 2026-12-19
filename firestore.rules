@@ -45,7 +45,7 @@ service cloud.firestore {
       allow list, write: if false;
     }
 
-    // البثوث العامة: يراها كل المسجّلين، والمدير فقط يضيفها ويعدّلها ويحذفها
+    // البثوث العامة: يراها كل المسجّلين، وفريق الدعم فقط يضيفها ويعدّلها ويحذفها
     match /streams/{id} {
       allow read: if signedIn();
       allow create: if isAdmin()
